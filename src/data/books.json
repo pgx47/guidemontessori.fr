@@ -282,5 +282,101 @@
     "targetAudience": "child",
     "asin": "B0C6BRM9DX",
     "image": "https://m.media-amazon.com/images/I/610VTg3C57L.jpg"
+  },
+  {
+    "id": "b-b0fq1xgmvv",
+    "title": "Mon Premier livre Montessori 0-3 ans : Activités d'éveil pour mon bébé: +150 Jeux et Activités Sensorielles pour Accompagner le Développement de votre enfant (French Edition)",
+    "author": "",
+    "ageRange": "0-3 ans",
+    "description": "Plus de 150 activités d'éveil inspirées de la pédagogie Montessori pour accompagner votre bébé pas à pas dans ses découvertes sensorielles. Un ouvrage clé en main qui aide les parents à proposer des jeux simples et adaptés à chaque étape du développement.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0FQ1XGMVV?tag=4751233-21",
+    "price": "EUR 9,20 €",
+    "category": "Éveil",
+    "targetAudience": "child",
+    "asin": "B0FQ1XGMVV"
+  },
+  {
+    "id": "b-b0dhh7lgzt",
+    "title": "High Contrast Baby Book, Black and White, Tummy Time Mirror Toy",
+    "author": "",
+    "ageRange": "0-6 mois",
+    "description": "Un livre en noir et blanc à fort contraste, pensé pour éveiller la vue de votre nouveau-né dès les premières semaines. Son miroir intégré en fait un compagnon idéal pour le temps sur le ventre et les moments d'éveil partagés.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0DHH7LGZT?tag=4751233-21",
+    "price": "EUR 11,96 €",
+    "category": "Éveil",
+    "targetAudience": "child",
+    "asin": "B0DHH7LGZT"
+  },
+  {
+    "id": "b-b0b6vjk7bl",
+    "title": "Tummy Time Toys 0-6 Months: Baby Mirror Toy with Crinkle Book Teether",
+    "author": "",
+    "ageRange": "0-6 mois",
+    "description": "Un jouet d'éveil tout-en-un pour le temps sur le ventre : miroir, livre en tissu froissé et anneau de dentition. Il stimule la curiosité et la motricité de votre bébé tout en l'accompagnant dans ses premières découvertes sensorielles.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0B6VJK7BL?tag=4751233-21",
+    "price": "EUR 16,56 €",
+    "category": "Éveil",
+    "targetAudience": "child",
+    "asin": "B0B6VJK7BL"
+  },
+  {
+    "id": "b-b0ff4gw93d",
+    "title": "Cloth Books for Babies 0-6-12 Months, Interactive Soft Sensory Toy with Lights, Sounds & Music, Bite-Proof Educational for Newborns, Infants & Toddlers 0-3 Years (Ocean Animals)",
+    "author": "",
+    "ageRange": "0-3 ans",
+    "description": "Un livre en tissu sensoriel avec lumières, sons et musique pour éveiller bébé en douceur tout en respectant son rythme. Ses pages solides et mordillables se manipulent sans risque et invitent votre enfant à explorer les animaux marins.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0FF4GW93D?tag=4751233-21",
+    "price": "EUR 24,76 €",
+    "category": "Éveil",
+    "targetAudience": "child",
+    "asin": "B0FF4GW93D"
+  },
+  {
+    "id": "b-b0dswjsw3b",
+    "title": "Mon Cahier d'Activités Maternelle Pour Enfants de 4 à 7 ans: Livre de jeux en français pour filles et garçons 4-6 5-7 : Maths, Écriture, Lecture, ... Observation et Coloriage (French Edition)",
+    "author": "",
+    "ageRange": "4-7 ans",
+    "description": "Un cahier d'activités complet pour accompagner votre enfant dans ses premiers apprentissages de maths, lecture, écriture et graphisme. Des jeux progressifs et illustrés, à faire seul ou à deux, pour consolider les acquis de la maternelle en s'amusant.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0DSWJSW3B?tag=4751233-21",
+    "price": "EUR 7,36 €",
+    "category": "Lecture",
+    "targetAudience": "child",
+    "asin": "B0DSWJSW3B"
+  },
+  {
+    "id": "b-b0hgsxrk53",
+    "title": "J'apprends les sons des lettres - L'intégrale: Niveaux 1, 2 et 3 : De l'éveil aux sons jusqu'aux lettres secrètes — Méthode Montessori de 2 à 7 ans ... apprentissages Montessori) (French Edition)",
+    "author": "",
+    "ageRange": "2-7 ans",
+    "description": "Une méthode Montessori progressive en trois niveaux pour découvrir les sons des lettres, de l'éveil sensoriel jusqu'aux premières syllabes. Un support qui suit le rythme de l'enfant et laisse une large place à l'autonomie et à la manipulation.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0HGSXRK53?tag=4751233-21",
+    "price": "EUR 36,40 €",
+    "category": "Lecture",
+    "targetAudience": "child",
+    "asin": "B0HGSXRK53"
+  },
+  {
+    "id": "b-b0h9v38jxx",
+    "title": "Mon grand livre d'activités maternelle | Pour les enfants de 4 à 7 ans: Plus de 130 pages d'activités | Graphisme • Écriture • Lecture • Mathématiques ... • Et bien plus encore ! (French Edition)",
+    "author": "",
+    "ageRange": "4-7 ans",
+    "description": "Plus de 130 pages d'activités variées (graphisme, écriture, lecture, mathématiques, observation) pour enrichir le quotidien de votre enfant. Un cahier complet, idéal pour prolonger les apprentissages de la maternelle à la maison, sans écran.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0H9V38JXX?tag=4751233-21",
+    "price": "EUR 9,20 €",
+    "category": "Lecture",
+    "targetAudience": "child",
+    "asin": "B0H9V38JXX"
+  },
+  {
+    "id": "b-b0d9yrjlp2",
+    "title": "Cahier CP XXL - Méthode Montessori: Plus de 200 activités pour les enfants de 6 à 7 ans, suivant les matières du programme scolaire officiel : ... Géographie et plus encore (French Edition)",
+    "author": "",
+    "ageRange": "6-7 ans",
+    "description": "Un cahier CP de plus de 200 activités alignées sur les programmes officiels, couvrant le français, les mathématiques, la géographie et bien plus encore. Une approche Montessori qui accompagne votre enfant vers plus d'autonomie et de confiance dans ses apprentissages.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0D9YRJLP2?tag=4751233-21",
+    "price": "EUR 11,62 €",
+    "category": "Mathématiques",
+    "targetAudience": "child",
+    "asin": "B0D9YRJLP2"
   }
 ]

@@ -212,8 +212,10 @@
       "keyword": "table lumineuse Montessori",
       "type": "guide",
       "angle": "Guide d'achat et d'activités sensorielles : quel format choisir, accessoires (semoule, formes translucides), sécurité électrique et usages de 2 à 6 ans.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "table-lumineuse-montessori-guide-achat",
+      "publishedAt": "2026-12-03"
     },
     {
       "keyword": "activités Montessori 3 ans",

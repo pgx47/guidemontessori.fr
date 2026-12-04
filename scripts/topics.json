@@ -221,8 +221,10 @@
       "keyword": "activités Montessori 3 ans",
       "type": "guide",
       "angle": "25 activités à proposer à un enfant de 3 ans à la maison : vie pratique, langage, mathématiques sensorielles, matériel à acheter et celles à faire avec 3 fois rien.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "activites-montessori-3-ans-25-idees-maison",
+      "publishedAt": "2026-12-04"
     },
     {
       "keyword": "livre Montessori pour les parents",

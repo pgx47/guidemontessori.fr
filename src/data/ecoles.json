@@ -64,6 +64,22 @@
     ]
   },
   {
+    "osm_id": "33005-ecole-secondaire-privee-campus-montessori",
+    "nom": "Ecole secondaire privée Campus Montessori",
+    "ville": "Andernos-les-Bains",
+    "code_postal": "33510",
+    "adresse": "1 boulevard du Maréchal Juin",
+    "site": "",
+    "amenity": "Lycée",
+    "slug_ville": "andernos-les-bains",
+    "description_ia": "À Andernos-les-Bains, cet établissement secondaire privé s'appuie sur la pédagogie Montessori, centrée sur l'autonomie et l'apprentissage par l'expérience. Le cadre propose un accompagnement individualisé et des temps de travail en petits groupes. L'équipe éducative valorise la responsabilisation et l'ouverture, dans un environnement structuré et bienveillant.",
+    "avantages": [
+      "Une pédagogie qui respecte le rythme de chaque élève",
+      "Un accompagnement individualisé au service de la confiance",
+      "Un cadre structuré et bienveillant propice aux apprentissages"
+    ]
+  },
+  {
     "osm_id": "78015-ecole-primaire-privee-montessori-bilingue-d-andresy",
     "nom": "Ecole primaire privée Montessori Bilingue d'Andrésy",
     "ville": "Andrésy",
@@ -144,6 +160,22 @@
     ]
   },
   {
+    "osm_id": "93001-ecole-primaire-montessori-21-aubervilliers-villette",
+    "nom": "Ecole Primaire Montessori 21 Aubervilliers-Villette",
+    "ville": "Aubervilliers",
+    "code_postal": "93300",
+    "adresse": "2 rue Auvry",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "aubervilliers",
+    "description_ia": "À Aubervilliers, cette école primaire s'appuie sur la pédagogie Montessori, qui place l'enfant au cœur de ses apprentissages. Le cadre favorise l'autonomie, la concentration et le travail à son propre rythme. L'équipe éducative accompagne chaque élève dans un environnement structuré et bienveillant, propice à la curiosité et à l'épanouissement scolaire.",
+    "avantages": [
+      "Un enfant placé au cœur de ses apprentissages",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
+    ]
+  },
+  {
     "osm_id": "89024-montessori-auxerre",
     "nom": "MONTESSORI AUXERRE",
     "ville": "Auxerre",
@@ -173,6 +205,22 @@
       "Un emplacement à Avignon, facilement accessible depuis les communes voisines",
       "Des apprentissages concrets appuyés sur le matériel Montessori",
       "Une attention portée à l'autonomie et à la concentration de chaque enfant"
+    ]
+  },
+  {
+    "osm_id": "77014-ecole-maternelle-privee-montessori",
+    "nom": "Ecole maternelle privée Montessori",
+    "ville": "Avon",
+    "code_postal": "77210",
+    "adresse": "12 rue Georges Clemenceau",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "avon",
+    "description_ia": "À Avon, cette école maternelle privée applique les principes de la pédagogie Montessori, fondée sur l'éveil sensoriel et l'expérimentation. Les enfants évoluent dans un cadre pensé pour favoriser l'autonomie, la concentration et le plaisir d'apprendre. L'accompagnement bienveillant de l'équipe soutient les premiers pas scolaires dans un environnement calme et adapté.",
+    "avantages": [
+      "Un éveil sensoriel et concret adapté au jeune enfant",
+      "Un cadre favorisant l'autonomie et la concentration",
+      "Un accompagnement bienveillant pour les premiers apprentissages"
     ]
   },
   {
@@ -384,6 +432,22 @@
     ]
   },
   {
+    "osm_id": "33063-ecole-primaire-privee-montessori-bordeaux-wilson",
+    "nom": "Ecole primaire privée Montessori Bordeaux Wilson",
+    "ville": "Bordeaux",
+    "code_postal": "33000",
+    "adresse": "55 rue Jules Ferry",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "bordeaux",
+    "description_ia": "À Bordeaux, cette école primaire privée s'inscrit dans la démarche Montessori, axée sur l'autonomie et l'apprentissage par l'expérience. Les enfants y sont accompagnés dans un cadre structuré, favorisant la concentration et la confiance en soi. L'équipe éducative encourage la curiosité et le travail à son propre rythme, dans un environnement bienveillant.",
+    "avantages": [
+      "Une démarche Montessori centrée sur l'autonomie",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement bienveillant au service de la confiance en soi"
+    ]
+  },
+  {
     "osm_id": "33063-ecole-primaire-privee-montessori-les-libellules",
     "nom": "Ecole primaire privée Montessori Les Libellules",
     "ville": "Bordeaux",
@@ -512,6 +576,22 @@
     ]
   },
   {
+    "osm_id": "01079-ecole-primaire-privee-montessori",
+    "nom": "Ecole primaire privée Montessori",
+    "ville": "Champagne-en-Valromey",
+    "code_postal": "01260",
+    "adresse": "104 route du Col De Richemont",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "champagne-en-valromey",
+    "description_ia": "À Champagne-en-Valromey, dans l'Ain, cette école primaire privée se réfère à la pédagogie Montessori. Celle-ci encourage l'autonomie, la concentration et l'apprentissage par l'expérience, dans un cadre généralement structuré et respectueux du rythme de l'enfant. Les familles souhaitant en savoir plus sur le projet, les niveaux proposés et les inscriptions sont invitées à contacter directement l'établissement.",
+    "avantages": [
+      "Un cadre rural et de proximité dans le Valromey",
+      "Une pédagogie Montessori centrée sur l'autonomie de l'enfant",
+      "Un environnement à taille humaine propice à la concentration"
+    ]
+  },
+  {
     "osm_id": "60141-bmso---bipc-bilingual-montessori-school-de-l-oise",
     "nom": "BMSO - BIPC BILINGUAL Montessori School de l'Oise",
     "ville": "Chantilly",
@@ -541,6 +621,22 @@
       "Un cadre verdoyant et paisible",
       "Du matériel sensoriel pour éveiller la curiosité",
       "Un accompagnement bienveillant du rythme de chacun"
+    ]
+  },
+  {
+    "osm_id": "01103-ecole-maternelle-privee-bilingue-montessori-les-tournesols",
+    "nom": "Ecole maternelle privée bilingue Montessori Les Tournesols",
+    "ville": "Chevry",
+    "code_postal": "01170",
+    "adresse": "617 rue Saint Maurice",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "chevry",
+    "description_ia": "À Chevry, cette école maternelle privée applique les principes de la pédagogie Montessori, fondée sur l'éveil sensoriel et l'expérimentation. Les jeunes enfants évoluent dans un cadre structuré et bienveillant, pensé pour favoriser l'autonomie et la concentration. L'équipe éducative accompagne les premiers apprentissages dans le respect du rythme de chacun.",
+    "avantages": [
+      "Un éveil sensoriel adapté au jeune enfant",
+      "Un cadre structuré favorisant l'autonomie",
+      "Un accompagnement respectueux du rythme de chacun"
     ]
   },
   {
@@ -592,6 +688,22 @@
     ]
   },
   {
+    "osm_id": "80202-ecole-elementaire-privee-terre-d-enfants-montessori",
+    "nom": "Ecole Elémentaire privée Terre d'Enfants Montessori",
+    "ville": "Coisy",
+    "code_postal": "80260",
+    "adresse": "23 rue DE PERRIOT",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "coisy",
+    "description_ia": "À Coisy, cette école élémentaire privée s'appuie sur la pédagogie Montessori, qui place l'enfant au cœur de ses apprentissages. Le cadre favorise l'autonomie, la concentration et le travail à son propre rythme. L'équipe éducative accompagne chaque élève dans un environnement calme, structuré et bienveillant, propice à l'épanouissement scolaire.",
+    "avantages": [
+      "Un enfant placé au cœur de ses apprentissages",
+      "Un cadre calme et structuré favorisant la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
+    ]
+  },
+  {
     "osm_id": "80202-ecole-secondaire-privee-hors-contrat-montessori--terre-d-enfants--a-coisy",
     "nom": "Ecole secondaire privée hors contrat Montessori \"Terre d'enfants\" à Coisy",
     "ville": "Coisy",
@@ -605,6 +717,22 @@
       "Un cadre rural propice à la concentration",
       "Une pédagogie adaptée aux adolescents",
       "Un accompagnement individualisé des élèves"
+    ]
+  },
+  {
+    "osm_id": "80202-ecole-secondaire-privee-hors-contrat-montessori-terre-d-enfants",
+    "nom": "Ecole secondaire privée hors contrat Montessori Terre d'enfants",
+    "ville": "Coisy",
+    "code_postal": "80260",
+    "adresse": "23 rue de Perriot",
+    "site": "",
+    "amenity": "Collège",
+    "slug_ville": "coisy",
+    "description_ia": "À Coisy, cet établissement secondaire privé s'appuie sur la pédagogie Montessori, centrée sur l'autonomie et l'apprentissage par l'expérience. Le cadre propose un accompagnement individualisé et des temps de travail en petits groupes. L'équipe éducative valorise la responsabilisation et l'ouverture, dans un environnement structuré et bienveillant.",
+    "avantages": [
+      "Une pédagogie qui respecte le rythme de chaque élève",
+      "Un accompagnement individualisé au service de la confiance",
+      "Un cadre structuré et bienveillant propice aux apprentissages"
     ]
   },
   {
@@ -717,6 +845,22 @@
       "Une pédagogie fondée sur l'autonomie et la manipulation",
       "Un climat serein favorisant la confiance en soi",
       "Un cadre urbain structuré et accessible"
+    ]
+  },
+  {
+    "osm_id": "01143-ecole-montessori-les-tournesols",
+    "nom": "Ecole Montessori Les Tournesols",
+    "ville": "Divonne-les-Bains",
+    "code_postal": "01220",
+    "adresse": "87 avenue Marcel Anthonioz",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "divonne-les-bains",
+    "description_ia": "À Divonne-les-Bains, dans l'Ain, cette école se présente sous le nom des Tournesols et s'appuie sur la pédagogie Montessori. Celle-ci valorise l'autonomie, la manipulation et le respect du rythme individuel, dans un cadre généralement bienveillant et organisé. Pour connaître le projet éducatif, les niveaux accueillis et les modalités d'inscription, il est recommandé de s'adresser directement à l'établissement.",
+    "avantages": [
+      "Une implantation dans une commune agréable et dynamique de l'Ain",
+      "Une pédagogie Montessori favorisant l'éveil et l'autonomie",
+      "Un cadre accueillant et attentif au bien-être des enfants"
     ]
   },
   {
@@ -880,6 +1024,22 @@
     ]
   },
   {
+    "osm_id": "38185-ecole-maternelle-prive-montessori",
+    "nom": "Ecole maternelle privé Montessori",
+    "ville": "Grenoble",
+    "code_postal": "38100",
+    "adresse": "68 rue DES EAUX-CLAIRES",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "grenoble",
+    "description_ia": "À Grenoble, cette école maternelle privée se réfère à la pédagogie Montessori. Celle-ci met l'accent sur l'éveil sensoriel, la manipulation et l'autonomie progressive du jeune enfant, dans un cadre généralement calme et organisé. Pour connaître le projet pédagogique, les conditions d'accueil et les modalités d'inscription, il est conseillé de contacter directement l'établissement.",
+    "avantages": [
+      "Une implantation urbaine à Grenoble, facilement accessible",
+      "Une pédagogie Montessori adaptée à l'éveil des jeunes enfants",
+      "Un cadre structuré et bienveillant favorisant l'autonomie"
+    ]
+  },
+  {
     "osm_id": "67180-ecole-primaire-privee-montessori-saint-francois-d-assise",
     "nom": "Ecole primaire privée Montessori Saint François d'Assise",
     "ville": "Haguenau",
@@ -893,6 +1053,38 @@
       "Une pédagogie Montessori appliquée aux apprentissages fondamentaux",
       "Un cadre scolaire structuré et bienveillant",
       "Une implantation alsacienne à Haguenau et ses environs"
+    ]
+  },
+  {
+    "osm_id": "67180-ecole-elementaire-privee-montessori-saint-francois-d-assise",
+    "nom": "Ecole élémentaire privée Montessori Saint François d'Assise",
+    "ville": "Haguenau",
+    "code_postal": "67500",
+    "adresse": "3 place de la Torture",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "haguenau",
+    "description_ia": "À Haguenau, cette école élémentaire privée s'appuie sur la pédagogie Montessori, qui place l'enfant au cœur de ses apprentissages. Le cadre favorise l'autonomie, la concentration et le travail à son propre rythme. L'équipe éducative accompagne chaque élève dans un environnement structuré et bienveillant, propice à la curiosité et à l'épanouissement scolaire.",
+    "avantages": [
+      "Un enfant placé au cœur de ses apprentissages",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
+    ]
+  },
+  {
+    "osm_id": "59279-ecole-primaire-jean-mace---maria-montessori",
+    "nom": "Ecole primaire Jean Macé - Maria Montessori",
+    "ville": "Halluin",
+    "code_postal": "59250",
+    "adresse": "Rue du Cardinal Lienart",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "halluin",
+    "description_ia": "À Halluin, cette école primaire s'appuie sur la pédagogie Montessori, qui encourage l'autonomie et l'apprentissage par l'expérience. Les enfants évoluent dans un cadre structuré et bienveillant, pensé pour favoriser la concentration et le plaisir d'apprendre. L'équipe éducative accompagne chaque élève selon son rythme, dans un environnement propice à l'épanouissement.",
+    "avantages": [
+      "Une pédagogie Montessori centrée sur l'autonomie",
+      "Un cadre bienveillant favorisant la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
     ]
   },
   {
@@ -1005,6 +1197,38 @@
       "Un environnement préparé adapté au contexte local",
       "Un accompagnement individualisé respectueux des rythmes",
       "Une offre éducative de proximité en Guadeloupe"
+    ]
+  },
+  {
+    "osm_id": "92060-ecole-primaire-privee-montessori-21-du-plessis-robinson",
+    "nom": "Ecole primaire privée montessori 21 du Plessis-Robinson",
+    "ville": "Le Plessis-Robinson",
+    "code_postal": "92350",
+    "adresse": "Allée robert debré",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "le-plessis-robinson",
+    "description_ia": "Au Plessis-Robinson, cette école primaire privée s'inscrit dans la démarche Montessori, axée sur l'autonomie et l'apprentissage par l'expérience. Les enfants y sont accompagnés dans un cadre structuré, favorisant la concentration et la confiance en soi. L'équipe éducative encourage la curiosité et le travail à son propre rythme, dans un environnement bienveillant.",
+    "avantages": [
+      "Une démarche Montessori centrée sur l'autonomie",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement bienveillant au service de la confiance en soi"
+    ]
+  },
+  {
+    "osm_id": "33519-ecole-primaire-privee-montessori-a-la-ferme",
+    "nom": "Ecole primaire privée Montessori à la Ferme",
+    "ville": "Le Taillan-Médoc",
+    "code_postal": "33320",
+    "adresse": "15 bis chemin du Puy de Luc",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "le-taillan-medoc",
+    "description_ia": "Au Taillan-Médoc, en Gironde, cette école primaire privée associe la pédagogie Montessori à un cadre de type ferme. La démarche Montessori privilégie l'expérience concrète, l'autonomie et l'observation, dans un environnement généralement structuré et proche de la nature. Les familles sont invitées à se renseigner directement auprès de l'établissement sur son projet, ses niveaux et ses inscriptions.",
+    "avantages": [
+      "Un cadre de type ferme qui rapproche les enfants de la nature",
+      "Une pédagogie Montessori fondée sur l'expérience concrète",
+      "Un environnement propice à l'autonomie et à la curiosité"
     ]
   },
   {
@@ -1312,6 +1536,22 @@
     ]
   },
   {
+    "osm_id": "13207-ecole-maternelle-privee-hors-contrat-montessori-esclaibes-international-school",
+    "nom": "ECOLE MATERNELLE PRIVEE HORS CONTRAT MONTESSORI ESCLAIBES INTERNATIONAL SCHOOL",
+    "ville": "Marseille 7e",
+    "code_postal": "13007",
+    "adresse": "21 boulevard Tellène",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "marseille-7e",
+    "description_ia": "Dans le 7e arrondissement de Marseille, cette école maternelle privée s'appuie sur la pédagogie Montessori, qui encourage l'autonomie et l'apprentissage par l'expérience. Les enfants évoluent dans un cadre structuré et bienveillant, favorisant la concentration et l'ouverture. L'équipe éducative accompagne chaque enfant selon son rythme, dans un environnement propice à l'épanouissement.",
+    "avantages": [
+      "Une pédagogie Montessori centrée sur l'autonomie",
+      "Un cadre bienveillant favorisant la concentration",
+      "Un accompagnement individualisé respectueux du rythme"
+    ]
+  },
+  {
     "osm_id": "81159-college-prive-hors-contrat-montessori-du-pastel-massac-seran",
     "nom": "Collège privé hors contrat Montessori du Pastel Massac Seran",
     "ville": "Massac-Séran",
@@ -1360,6 +1600,22 @@
     ]
   },
   {
+    "osm_id": "34172-ecole-montessori-bilingue-de-montpellier--ecole-primaire-privee",
+    "nom": "Ecole Montessori Bilingue de Montpellier (Ecole primaire privée)",
+    "ville": "Montpellier",
+    "code_postal": "34070",
+    "adresse": "33 avenue Lepic",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "montpellier",
+    "description_ia": "À Montpellier, cette école primaire privée applique les principes de la pédagogie Montessori, fondée sur l'autonomie et l'expérimentation. Les enfants évoluent dans un cadre structuré et bienveillant, pensé pour favoriser la concentration et le plaisir d'apprendre. L'équipe éducative accompagne chaque élève selon son rythme, dans un environnement propice à l'épanouissement.",
+    "avantages": [
+      "Une pédagogie Montessori centrée sur l'autonomie",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
+    ]
+  },
+  {
     "osm_id": "93048-ecole-elementaire-privee-montessori-maison-des-enfants",
     "nom": "Ecole Elémentaire Privée Montessori Maison des Enfants",
     "ville": "Montreuil",
@@ -1405,6 +1661,22 @@
       "Un environnement préparé avec du matériel pédagogique adapté",
       "Des groupes d'âges mélangés favorisant l'entraide et l'observation",
       "Un cadre rural calme, à proximité des familles du secteur"
+    ]
+  },
+  {
+    "osm_id": "30183-ecole-montessori-des-leins--ecole-secondaire-privee",
+    "nom": "Ecole Montessori des Leins (Ecole secondaire privée)",
+    "ville": "Moulézan",
+    "code_postal": "30350",
+    "adresse": "2 chemin de Gaujac",
+    "site": "",
+    "amenity": "Collège",
+    "slug_ville": "moulezan",
+    "description_ia": "À Moulézan, cet établissement secondaire privé s'inscrit dans la démarche Montessori, axée sur l'autonomie et l'apprentissage par l'expérience. Le cadre propose un accompagnement individualisé et des temps de travail en petits groupes. L'équipe éducative valorise la responsabilisation et l'ouverture, dans un environnement structuré et bienveillant.",
+    "avantages": [
+      "Une pédagogie qui respecte le rythme de chaque élève",
+      "Un accompagnement individualisé au service de la confiance",
+      "Un cadre structuré et bienveillant propice aux apprentissages"
     ]
   },
   {
@@ -1584,6 +1856,22 @@
     ]
   },
   {
+    "osm_id": "93055-ecole-elementaire-moderato-montessori",
+    "nom": "Ecole Elémentaire Moderato Montessori",
+    "ville": "Pantin",
+    "code_postal": "93500",
+    "adresse": "16 rue Charles Auray",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "pantin",
+    "description_ia": "À Pantin, en Seine-Saint-Denis, cette école élémentaire se présente comme Montessori. Cette pédagogie encourage l'autonomie, la concentration et l'apprentissage par la manipulation, dans un cadre généralement organisé et respectueux du rythme de chaque enfant. Les familles intéressées sont invitées à se renseigner directement auprès de l'établissement sur son projet, ses niveaux et ses modalités d'inscription.",
+    "avantages": [
+      "Une situation en proche banlieue parisienne, bien desservie",
+      "Une pédagogie Montessori centrée sur l'autonomie et la concentration",
+      "Un cadre attentif au rythme et aux besoins de chaque enfant"
+    ]
+  },
+  {
     "osm_id": "93055-ecole-maternelle-moderato-montessori",
     "nom": "Ecole Maternelle Moderato Montessori",
     "ville": "Pantin",
@@ -1760,6 +2048,54 @@
     ]
   },
   {
+    "osm_id": "75116-e-m-pr-at-montessori-ranelagh-49-rue-de-ranelagh",
+    "nom": "E.M.PR AT MONTESSORI RANELAGH 49 rue de Ranelagh",
+    "ville": "Paris 16e",
+    "code_postal": "75016",
+    "adresse": "49 rue de Ranelagh",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-16e",
+    "description_ia": "Située dans le 16e arrondissement de Paris, cette école maternelle privée s'inscrit dans la mouvance Montessori. Cette pédagogie privilégie l'apprentissage par la manipulation, l'observation et l'autonomie, dans un cadre pensé pour le jeune enfant. Les modalités d'accueil, le projet pédagogique et les inscriptions sont à vérifier directement auprès de l'établissement, qui reste la source la plus fiable.",
+    "avantages": [
+      "Un cadre parisien paisible dans le 16e arrondissement",
+      "Une pédagogie Montessori adaptée aux tout-petits",
+      "Un accompagnement favorisant l'autonomie et l'éveil de l'enfant"
+    ]
+  },
+  {
+    "osm_id": "75116-e-m-pr-international-montessori-square-16-15-r-remusat",
+    "nom": "E.M.PR International Montessori Square 16 15 R Rémusat",
+    "ville": "Paris 16e",
+    "code_postal": "75016",
+    "adresse": "15 rue Rémusat",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-16e",
+    "description_ia": "Dans le 16e arrondissement de Paris, cette école maternelle privée s'appuie sur la pédagogie Montessori, qui encourage l'autonomie et l'apprentissage par l'expérience. Les enfants évoluent dans un cadre structuré et bienveillant, favorisant la concentration et l'ouverture. L'équipe éducative accompagne chaque enfant selon son rythme, dans un environnement propice à l'épanouissement.",
+    "avantages": [
+      "Une pédagogie Montessori centrée sur l'autonomie",
+      "Un cadre bienveillant favorisant la concentration",
+      "Un accompagnement individualisé respectueux du rythme"
+    ]
+  },
+  {
+    "osm_id": "75116-e-m-pr-montessori-esclaibes-43-rue-francois-gerard",
+    "nom": "E.M.PR MONTESSORI ESCLAIBES 43 rue François Gérard",
+    "ville": "Paris 16e",
+    "code_postal": "75016",
+    "adresse": "43 rue François Gérard",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-16e",
+    "description_ia": "Dans le 16e arrondissement de Paris, cette école maternelle privée applique les principes de la pédagogie Montessori, fondée sur l'éveil sensoriel et l'expérimentation. Les jeunes enfants évoluent dans un cadre structuré et bienveillant, pensé pour favoriser l'autonomie et la concentration. L'équipe accompagne les premiers apprentissages dans le respect du rythme de chacun.",
+    "avantages": [
+      "Un éveil sensoriel adapté au jeune enfant",
+      "Un cadre structuré favorisant l'autonomie",
+      "Un accompagnement respectueux du rythme de chacun"
+    ]
+  },
+  {
     "osm_id": "75117-e-p-pr-montessori-paris-17-33-boulevard-berthier",
     "nom": "E.P.PR MONTESSORI PARIS 17 33 boulevard Berthier",
     "ville": "Paris 17e",
@@ -1773,6 +2109,22 @@
       "Une desserte aisée par les transports en commun parisiens",
       "Une pédagogie valorisant l'autonomie et la confiance en soi",
       "Un cadre scolaire à taille humaine dans un quartier animé"
+    ]
+  },
+  {
+    "osm_id": "75117-e-p-pr-montessori-s-cool-5-rue-emile-allez",
+    "nom": "E.P.PR MONTESSORI'S COOL 5 rue Emile Allez",
+    "ville": "Paris 17e",
+    "code_postal": "75017",
+    "adresse": "5 rue Emile Allez",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-17e",
+    "description_ia": "Dans le 17e arrondissement de Paris, cette école privée s'inscrit dans la pédagogie Montessori, centrée sur l'autonomie et l'apprentissage par l'expérience. Les enfants évoluent dans un cadre urbain structuré, pensé pour favoriser la concentration et la confiance en soi. L'équipe éducative accompagne chacun selon son rythme, dans un environnement bienveillant.",
+    "avantages": [
+      "Une pédagogie Montessori centrée sur l'autonomie",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement bienveillant et individualisé"
     ]
   },
   {
@@ -1792,6 +2144,22 @@
     ]
   },
   {
+    "osm_id": "75119-e-p-pr-montessori-jeunes-pousses-2-rue-de-joinville",
+    "nom": "E.P.PR MONTESSORI JEUNES POUSSES 2 rue de Joinville",
+    "ville": "Paris 19e",
+    "code_postal": "75019",
+    "adresse": "2 rue de Joinville",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-19e",
+    "description_ia": "Dans le 19e arrondissement de Paris, cette école privée s'inscrit dans la démarche Montessori, axée sur l'autonomie et l'expérimentation. Les enfants y sont accompagnés dans un environnement structuré, favorisant la concentration et la confiance en soi. L'équipe éducative encourage la curiosité et l'apprentissage à son propre rythme, dans un cadre bienveillant.",
+    "avantages": [
+      "Une démarche Montessori centrée sur l'autonomie",
+      "Un environnement structuré favorisant la concentration",
+      "Un accompagnement bienveillant au service de la confiance en soi"
+    ]
+  },
+  {
     "osm_id": "75119-e-p-pr-montessori-plaisir-d-enfance-56-rue-du-pre-saint-gervais",
     "nom": "E.P.PR MONTESSORI PLAISIR D'ENFANCE 56 rue du Pré Saint Gervais",
     "ville": "Paris 19e",
@@ -1805,6 +2173,22 @@
       "Un cadre de quartier vivant et bien relié au centre de Paris",
       "Une pédagogie fondée sur l'autonomie et la coopération",
       "Un environnement bienveillant et à taille humaine"
+    ]
+  },
+  {
+    "osm_id": "75120-e-m-pr-montessori-graine-a-grandir-13-rue-des-rondonneaux",
+    "nom": "E.M.PR MONTESSORI GRAINE A GRANDIR 13 rue des Rondonneaux",
+    "ville": "Paris 20e",
+    "code_postal": "75020",
+    "adresse": "13 rue des Rondonneaux",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-20e",
+    "description_ia": "Dans le 20e arrondissement de Paris, cette école maternelle privée s'appuie sur la pédagogie Montessori, qui encourage l'autonomie et l'apprentissage par la manipulation. Les enfants évoluent dans un cadre structuré et bienveillant, pensé pour favoriser la concentration et le plaisir d'apprendre. L'équipe accompagne chaque enfant selon son propre rythme.",
+    "avantages": [
+      "Une pédagogie active fondée sur la manipulation",
+      "Un cadre bienveillant qui favorise la concentration",
+      "Un respect du rythme propre à chaque enfant"
     ]
   },
   {
@@ -1837,6 +2221,22 @@
       "Un cadre de travail exigeant et structuré, favorable à la responsabilisation",
       "Une localisation centrale à Paris, bien desservie par les transports",
       "Un environnement urbain riche en ressources culturelles et éducatives"
+    ]
+  },
+  {
+    "osm_id": "75105-e-m-pr-montessori-inter-jardin-du-lux-247-rue-saint-jacques",
+    "nom": "E.M.PR MONTESSORI INTER JARDIN DU LUX 247 rue Saint-Jacques",
+    "ville": "Paris 5e",
+    "code_postal": "75005",
+    "adresse": "247 rue Saint-Jacques",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-5e",
+    "description_ia": "Dans le 5e arrondissement de Paris, cette école maternelle privée applique les principes de la pédagogie Montessori, fondée sur l'éveil sensoriel et l'expérimentation. Les jeunes enfants y évoluent dans un cadre structuré, favorisant l'autonomie et la concentration. L'équipe éducative accompagne les premiers apprentissages avec bienveillance et respect du rythme de chacun.",
+    "avantages": [
+      "Un éveil sensoriel adapté aux jeunes enfants",
+      "Un cadre favorisant l'autonomie et la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
     ]
   },
   {
@@ -1885,6 +2285,22 @@
       "Un emplacement central dans un arrondissement bien desservi",
       "Un matériel pédagogique structuré et progressif",
       "Un cadre culturel riche à proximité immédiate de l'école"
+    ]
+  },
+  {
+    "osm_id": "75107-e-p-pr-the-bilingual-montessori-school-of-paris-orsay-65-quai-d-orsay",
+    "nom": "E.P.PR THE BILINGUAL MONTESSORI SCHOOL OF PARIS ORSAY 65 quai d'Orsay",
+    "ville": "Paris 7e",
+    "code_postal": "75007",
+    "adresse": "65 quai d'Orsay",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "paris-7e",
+    "description_ia": "Dans le 7e arrondissement de Paris, cet établissement privé se présente comme une école Montessori bilingue. La pédagogie Montessori met l'accent sur l'expérimentation, le matériel sensoriel et l'autonomie progressive de l'enfant, dans un cadre généralement calme et organisé. Pour connaître le projet éducatif, les niveaux accueillis et les conditions d'inscription, il est conseillé de contacter directement l'école.",
+    "avantages": [
+      "Une localisation centrale dans le 7e arrondissement de Paris",
+      "Un enseignement bilingue associé à la démarche Montessori",
+      "Une approche attentive à l'autonomie et au rythme de chaque enfant"
     ]
   },
   {
@@ -2016,6 +2432,22 @@
     ]
   },
   {
+    "osm_id": "97221-ecole-communautaire-entrepreneuriale-montessori--e-c-e-m",
+    "nom": "Ecole Communautaire Entrepreneuriale Montessori (E.C.E.M)",
+    "ville": "Rivière-Salée",
+    "code_postal": "97215",
+    "adresse": "Quartier la Haut",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "riviere-salee",
+    "description_ia": "À Rivière-Salée, cette école s'inscrit dans la démarche Montessori, axée sur l'autonomie et l'apprentissage par l'expérience. Le cadre favorise la concentration, la curiosité et la prise d'initiative. L'équipe éducative accompagne chaque enfant dans un environnement structuré et bienveillant, en valorisant le respect de son rythme et l'épanouissement personnel.",
+    "avantages": [
+      "Une pédagogie active fondée sur l'expérience",
+      "Un cadre qui encourage la curiosité et l'initiative",
+      "Un accompagnement bienveillant respectueux du rythme"
+    ]
+  },
+  {
     "osm_id": "42187-ecole-primaire-privee-montessori-saint-louis",
     "nom": "Ecole primaire privée Montessori Saint-Louis",
     "ville": "Roanne",
@@ -2064,6 +2496,38 @@
     ]
   },
   {
+    "osm_id": "97411-ecole-secondaire-privee-lycee-montessori-adolescents-du-nord-sainte-clotilde",
+    "nom": "Ecole secondaire privée Lycée Montessori Adolescents du Nord Sainte Clotilde",
+    "ville": "Saint-Denis",
+    "code_postal": "97490",
+    "adresse": "76 rue Lory les Hauts",
+    "site": "",
+    "amenity": "Lycée",
+    "slug_ville": "saint-denis",
+    "description_ia": "À Saint-Denis, cet établissement secondaire privé s'inscrit dans la démarche Montessori, une pédagogie centrée sur l'autonomie et le rythme de l'adolescent. Le cadre propose un accompagnement individualisé et des temps de travail en petits groupes. L'équipe éducative valorise la responsabilisation et l'apprentissage par l'expérience, dans un environnement structuré et bienveillant.",
+    "avantages": [
+      "Une pédagogie qui respecte le rythme et l'autonomie de chaque élève",
+      "Un accompagnement individualisé au service de la confiance en soi",
+      "Un cadre structuré et bienveillant propice aux apprentissages"
+    ]
+  },
+  {
+    "osm_id": "77407-ecole-montessori-les-galopins",
+    "nom": "Ecole Montessori Les Galopins",
+    "ville": "Saint-Fargeau-Ponthierry",
+    "code_postal": "77310",
+    "adresse": "125 ter avenue de Fontainebleau",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "saint-fargeau-ponthierry",
+    "description_ia": "À Saint-Fargeau-Ponthierry, l'école Montessori Les Galopins propose un cadre d'apprentissage inspiré de la pédagogie Montessori, axée sur l'autonomie et l'expérimentation. Les enfants y sont accompagnés dans un environnement structuré, favorisant la concentration et le respect de leur rythme. L'équipe éducative encourage la curiosité et l'apprentissage par la manipulation.",
+    "avantages": [
+      "Une pédagogie active fondée sur la manipulation et l'expérience",
+      "Un respect du rythme propre à chaque enfant",
+      "Un environnement structuré qui encourage la curiosité"
+    ]
+  },
+  {
     "osm_id": "35278-college-prive-hc-montessori-workshop-st-gregoire",
     "nom": "Collège privé HC Montessori Workshop St-Grégoire",
     "ville": "Saint-Grégoire",
@@ -2093,6 +2557,22 @@
       "Une localisation proche de Rennes, pratique pour les familles de l'agglomération",
       "Un environnement préparé et un matériel Montessori favorisant concentration et autonomie",
       "Un cadre associatif hors contrat permettant une organisation pédagogique souple"
+    ]
+  },
+  {
+    "osm_id": "30263-etablissement-d-enseignement-secondaire-prive-bilingue-montessori-terre-d-envol--ecole-secondaire-privee",
+    "nom": "Etablissement d'enseignement secondaire privé bilingue Montessori Terre d'Envol (Ecole secondaire privée)",
+    "ville": "Saint-Hippolyte-du-Fort",
+    "code_postal": "30170",
+    "adresse": "24 route d'Alès",
+    "site": "",
+    "amenity": "Collège",
+    "slug_ville": "saint-hippolyte-du-fort",
+    "description_ia": "À Saint-Hippolyte-du-Fort, cet établissement secondaire privé s'inscrit dans la démarche Montessori, centrée sur l'autonomie et l'apprentissage par l'expérience. Le cadre propose un accompagnement individualisé et des temps de travail en petits groupes. L'équipe éducative valorise la responsabilisation et l'ouverture, dans un environnement structuré et bienveillant.",
+    "avantages": [
+      "Une pédagogie qui respecte le rythme de chaque élève",
+      "Un accompagnement individualisé au service de la confiance",
+      "Un cadre structuré et bienveillant propice aux apprentissages"
     ]
   },
   {
@@ -2448,6 +2928,38 @@
     ]
   },
   {
+    "osm_id": "74281-ecole-primaire-privee-bilingue-montessori-ecli-thonon",
+    "nom": "Ecole primaire privée bilingue Montessori ECLI THONON",
+    "ville": "Thonon-les-Bains",
+    "code_postal": "74200",
+    "adresse": "33 route de la Visitation",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "thonon-les-bains",
+    "description_ia": "À Thonon-les-Bains, en Haute-Savoie, cette école privée se réclame d'une approche bilingue et de la pédagogie Montessori. Celle-ci valorise l'autonomie, la manipulation et le rythme propre à chaque enfant, dans un cadre généralement structuré et bienveillant. Les familles intéressées sont invitées à se renseigner directement auprès de l'établissement sur son projet, ses niveaux et ses modalités d'accueil.",
+    "avantages": [
+      "Un environnement bilingue qui expose l'enfant à deux langues dès le plus jeune âge",
+      "Une pédagogie Montessori favorisant l'autonomie et la confiance en soi",
+      "Un cadre de travail structuré et attentif au rythme de chaque enfant"
+    ]
+  },
+  {
+    "osm_id": "74281-ecole-secondaire-privee-hors-contrat-ecli-montessori",
+    "nom": "Ecole secondaire privée hors contrat ECLI Montessori",
+    "ville": "Thonon-les-Bains",
+    "code_postal": "74200",
+    "adresse": "33 route de la Visitation",
+    "site": "",
+    "amenity": "Collège",
+    "slug_ville": "thonon-les-bains",
+    "description_ia": "À Thonon-les-Bains, cet établissement secondaire privé s'inscrit dans la démarche Montessori, axée sur l'autonomie et l'apprentissage par l'expérience. Le cadre propose un accompagnement individualisé et des temps de travail en petits groupes. L'équipe éducative valorise la responsabilisation et l'ouverture, dans un environnement structuré et bienveillant.",
+    "avantages": [
+      "Une pédagogie qui respecte le rythme de chaque élève",
+      "Un accompagnement individualisé au service de la confiance",
+      "Un cadre structuré et bienveillant propice aux apprentissages"
+    ]
+  },
+  {
     "osm_id": "83137-ecole-elementaire-privee-montessori-arbre-de-vie",
     "nom": "Ecole élémentaire privée Montessori-Arbre de vie",
     "ville": "Toulon",
@@ -2525,6 +3037,22 @@
       "Une proximité avec Melun et ses commodités",
       "Une pédagogie Montessori appliquée au primaire",
       "Un environnement scolaire à taille humaine"
+    ]
+  },
+  {
+    "osm_id": "95652-ecole-primaire-privee-les-petites-souris-de-montessori",
+    "nom": "Ecole primaire privée Les petites souris de Montessori",
+    "ville": "Viarmes",
+    "code_postal": "95270",
+    "adresse": "44 rue DE LA FONTAINE D'AMOUR",
+    "site": "",
+    "amenity": "Ecole",
+    "slug_ville": "viarmes",
+    "description_ia": "À Viarmes, cette école primaire privée applique les principes de la pédagogie Montessori, fondée sur l'autonomie et l'expérimentation. Les enfants évoluent dans un cadre structuré et bienveillant, pensé pour favoriser la concentration et le plaisir d'apprendre. L'équipe éducative accompagne chaque élève selon son rythme, dans un environnement propice à l'épanouissement.",
+    "avantages": [
+      "Une pédagogie Montessori centrée sur l'autonomie",
+      "Un cadre structuré favorisant la concentration",
+      "Un accompagnement respectueux du rythme de chacun"
     ]
   },
   {

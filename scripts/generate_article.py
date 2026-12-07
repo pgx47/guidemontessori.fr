@@ -651,7 +651,10 @@ def main() -> int:
         print(f"Erreur de génération : {e}", file=sys.stderr)
         return 1
     if errs := validate(a):
-        print("⚠ " + ", ".join(errs), file=sys.stderr)
+        # Article refusé par le schéma Zod au build : on échoue avant écriture
+        # plutôt que de consommer un run LLM pour rien.
+        print("article refusé, non écrit : " + ", ".join(errs), file=sys.stderr)
+        return 1
     seo_warnings(a)
 
     today = date.today().isoformat()

@@ -16,6 +16,8 @@ QUERIES = ["montessori jouets bébé", "matériel montessori", "montessori",
            "puzzle montessori bois", "mobile montessori", "arcade eveil montessori",
            "etagere montessori enfant", "perles montessori", "cartes montessori"]
 MAX_DEALS = 120
+MIN_OFFERS = 60  # moitié de MAX_DEALS : sous ce volume, le lot est tronqué
+# (quota ScraperAPI épuisé en cours de route, panne…) et on refuse d'écrire.
 PER_PAGE = 12
 
 
@@ -36,8 +38,8 @@ def fmt_price(s: str, n) -> str:
 
 def main() -> int:
     if not available():
-        print("Aucune clé ScraperAPI, deals.json inchangé", file=sys.stderr)
-        return 0
+        print("Aucune clé ScraperAPI : deals.json non rafraîchi", file=sys.stderr)
+        return 1
     tag = os.environ.get("AMAZON_TAG", "4751233-21")
     deals, seen = [], set()
     for q in QUERIES:
@@ -72,9 +74,11 @@ def main() -> int:
             })
             if len(deals) >= MAX_DEALS:
                 break
-    if not deals:
-        print("aucun résultat, deals.json inchangé", file=sys.stderr)
-        return 0
+    if len(deals) < MIN_OFFERS:
+        print(f"seulement {len(deals)} offres ({MIN_OFFERS} attendues) : le lot est "
+              "tronqué (quota ScraperAPI épuisé ou panne), deals.json non écrit",
+              file=sys.stderr)
+        return 1
     if key := os.environ.get("DEEPSEEK_API_KEY"):
         try:
             r = requests.post("https://api.deepseek.com/chat/completions",

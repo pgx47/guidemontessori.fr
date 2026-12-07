@@ -16,11 +16,16 @@ Usage :
     r = get("structured/amazon/search", {"query": q, "country": "fr"})
 """
 import os
+import time
 
 import requests
 
 API = "https://api.scraperapi.com"
 ROTATE_STATUS = (401, 403, 429)
+# 5xx, timeouts et erreurs réseau sont souvent transitoires : on réessaie la
+# même clé (backoff court) avant de passer à la suivante.
+RETRY_ATTEMPTS = 3
+BACKOFF = (1, 3)  # pause en secondes avant la 2e puis la 3e tentative
 
 _exhausted: set[str] = set()
 
@@ -53,6 +58,9 @@ def get(path: str = "", params: dict | None = None, timeout: int = 90):
     """GET ScraperAPI en essayant les clés à tour de rôle.
 
     `path` est relatif (`structured/amazon/search`), vide pour le proxy brut.
+    Un 5xx, un timeout ou une erreur réseau déclenche jusqu'à RETRY_ATTEMPTS
+    tentatives sur la même clé (backoff BACKOFF), puis on passe à la clé
+    suivante. Un 401/403/429 épuise immédiatement la clé (quota).
     Lève ScraperExhausted quand toutes les clés sont épuisées, et la dernière
     erreur réseau si aucune requête n'a abouti.
     """
@@ -66,18 +74,23 @@ def get(path: str = "", params: dict | None = None, timeout: int = 90):
     for key in candidates:
         payload = dict(params or {})
         payload["api_key"] = key
-        try:
-            response = requests.get(url, params=payload, timeout=timeout)
-        except requests.RequestException as exc:  # réseau : on tente la clé suivante
-            last_error = exc
-            continue
-
-        if response.status_code in ROTATE_STATUS:
-            _exhausted.add(key)
-            last_error = None
-            continue
-
-        return response
+        for attempt in range(RETRY_ATTEMPTS):
+            try:
+                response = requests.get(url, params=payload, timeout=timeout)
+            except requests.RequestException as exc:  # réseau/timeout : on réessaie
+                last_error = exc
+            else:
+                if response.status_code in ROTATE_STATUS:
+                    _exhausted.add(key)
+                    last_error = None
+                    break  # clé suivante
+                if 500 <= response.status_code < 600:
+                    last_error = requests.HTTPError(
+                        f"ScraperAPI a répondu {response.status_code}", response=response)
+                else:
+                    return response
+            if attempt < RETRY_ATTEMPTS - 1:
+                time.sleep(BACKOFF[min(attempt, len(BACKOFF) - 1)])
 
     if last_error is not None:
         raise last_error

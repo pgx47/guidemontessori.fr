@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate built internal links and affiliate markup before deploying."""
+"""Validate built internal links, anchors and affiliate markup before deploying."""
 import os
 import sys
 from html.parser import HTMLParser
@@ -14,6 +14,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.ids = set()
         self.h1 = 0
         self.og_image = ''
 
@@ -23,9 +24,13 @@ class Page(HTMLParser):
         if tag == 'h1':
             self.h1 += 1
         if tag == 'meta':
-            attrs = dict(attrs)
-            if attrs.get('property') == 'og:image':
-                self.og_image = attrs.get('content', '')
+            meta = dict(attrs)
+            if meta.get('property') == 'og:image':
+                self.og_image = meta.get('content', '')
+        # ids = cibles potentielles des ancres #fragment
+        for name, value in attrs:
+            if name == 'id' and value:
+                self.ids.add(value)
 
 
 def is_default_og(content):
@@ -33,19 +38,29 @@ def is_default_og(content):
     return (not content) or '/og/default.jpg' in content
 
 
-def main():
-    pages = list(ROOT.rglob('*.html'))
-    if not pages:
-        print('No built HTML. Run npm run build first.', file=sys.stderr)
-        return 1
+def parse_page(path):
+    text = path.read_text()
+    page = Page()
+    page.raw = text
+    page.feed(text)
+    return page
+
+
+def check(root, pages, tag):
+    """Vérifie toutes les pages construites. Retourne (errors, warnings, amazon)."""
     errors = []
     warnings = []
     amazon = 0
+    ids_cache = {}
+
+    def ids_of(target):
+        if target not in ids_cache:
+            ids_cache[target] = parse_page(target).ids
+        return ids_cache[target]
+
     for path in pages:
-        page = Page()
-        html = path.read_text()
-        page.feed(html)
-        relative = path.relative_to(ROOT)
+        page = parse_page(path)
+        relative = path.relative_to(root)
         if page.h1 != 1:
             errors.append(f'{relative}: expected one H1, found {page.h1}')
         base = 'https://www.guidemontessori.fr/' + str(relative)
@@ -58,23 +73,37 @@ def main():
         # Encart produit sans photo : l'emoji 📦 s'affiche à la place de l'objet.
         # Avertissement (pas une erreur) : un produit peut avoir été retiré de
         # la vente, et bloquer tout le déploiement du site serait pire.
-        if is_article and '📦' in html:
+        if is_article and '📦' in page.raw:
             warnings.append(f'{relative}: encart produit sans image (emoji 📦)')
         for anchor in page.links:
             href = anchor.get('href', '')
             url = urlsplit(urljoin(base, href))
             if url.hostname == 'www.guidemontessori.fr' and not url.path.startswith('/cdn-cgi/'):
-                target = ROOT / unquote(url.path).lstrip('/')
+                target = root / unquote(url.path).lstrip('/')
                 if not target.is_file() and not (target / 'index.html').is_file():
                     errors.append(f'{relative}: broken internal link {href}')
+                elif url.fragment:
+                    fragment = unquote(url.fragment)
+                    target_file = target if target.is_file() else target / 'index.html'
+                    if fragment not in ids_of(target_file):
+                        errors.append(f'{relative}: dead anchor {href}')
             elif url.hostname == 'amzn.to':
                 errors.append(f'{relative}: unchecked short affiliate link {href}')
             elif url.hostname in ('amazon.fr', 'www.amazon.fr'):
                 amazon += 1
-                if parse_qs(url.query).get('tag') != [TAG]:
+                if parse_qs(url.query).get('tag') != [tag]:
                     errors.append(f'{relative}: wrong Amazon tag {href}')
                 if 'sponsored' not in anchor.get('rel', '').split():
                     errors.append(f'{relative}: missing sponsored {href}')
+    return errors, warnings, amazon
+
+
+def main():
+    pages = list(ROOT.rglob('*.html'))
+    if not pages:
+        print('No built HTML. Run npm run build first.', file=sys.stderr)
+        return 1
+    errors, warnings, amazon = check(ROOT, pages, TAG)
     for error in errors:
         print(error, file=sys.stderr)
     for warning in warnings:

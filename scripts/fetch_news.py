@@ -34,20 +34,29 @@ IMAGE_FILTER = re.compile(r"logo|icon|map|carte|plan|diagram|schema|seal|coat|sv
 
 def latest_items(limit: int = 3) -> list[tuple[str, str, str]]:
     done = set(json.loads(STATE.read_text()).get("seen", [])) if STATE.exists() else set()
-    out = []
+    # Tous les flux sont récupérés, puis on prélève en round-robin : le premier
+    # flux ne doit pas saturer la limite à lui seul.
+    queues: list[list[tuple[str, str, str]]] = []
     for url in RSS_FEEDS:
         try:
             xml = requests.get(url, timeout=30, headers={"User-Agent": "guidemontessori/1.0"}).content
+            items = []
             for it in ET.fromstring(xml).iter("item"):
                 link = it.findtext("link") or ""
                 title = it.findtext("title") or ""
                 if link in done or any(w in title.lower() for w in EXCLUDE):
                     continue
-                out.append((link, title, re.sub(r"<[^>]+>", " ", it.findtext("description") or "")[:500]))
-                if len(out) >= limit:
-                    return out
+                items.append((link, title, re.sub(r"<[^>]+>", " ", it.findtext("description") or "")[:500]))
+            queues.append(items)
         except Exception as e:
             print(f"⚠ RSS {url[:50]} : {e}", file=sys.stderr)
+    out: list[tuple[str, str, str]] = []
+    while len(out) < limit and any(queues):
+        for queue in queues:
+            if len(out) >= limit:
+                break
+            if queue:
+                out.append(queue.pop(0))
     return out
 
 
@@ -186,14 +195,20 @@ def main() -> int:
     if not items:
         print("Aucune actu nouvelle.")
         return 0
-    failed = False
+    failed: list[str] = []
     for link, title, summary in items:
         try:
             _publish(link, title, summary)
         except Exception as e:
-            failed = True
+            failed.append(f"'{title[:50]}' : {e}")
             print(f"⚠ '{title[:50]}' : {e}", file=sys.stderr)
-    return 1 if failed else 0
+    if failed:
+        # Les brèves publiées avec succès sont déjà écrites : on liste les
+        # échecs et on sort en erreur pour que le workflow le signale.
+        print(f"{len(failed)} brève(s) en échec (les autres sont publiées) : "
+              + " ; ".join(failed), file=sys.stderr)
+        return 1
+    return 0
 
 
 def _publish(link: str, title: str, summary: str) -> None:

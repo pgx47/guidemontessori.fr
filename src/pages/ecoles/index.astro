@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ecoles from '../../data/ecoles.json';
-import coords from '../../data/villes_coords.json';
+import { coords } from '../../lib/coords';
 import { SITE } from '../../site.config';
 
 const byVille = new Map<string, { nom: string; cp: string; ecoles: number; college: number }>();
@@ -32,7 +32,7 @@ const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'Annuaire des écoles Montessori',
-  itemListElement: villes.slice(0, 20).map(([slug, v], i) => ({
+  itemListElement: villes.map(([slug, v], i) => ({
     '@type': 'ListItem',
     position: i + 1,
     name: v.nom,

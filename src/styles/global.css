@@ -154,7 +154,7 @@
   }
 
   .prose h3:not(.not-prose *) {
-    @apply text-xl font-semibold mt-8 mb-3 text-sage-500;
+    @apply text-xl font-semibold mt-8 mb-3 text-sage-700;
   }
 
   .prose p:not(.not-prose *) {
@@ -179,7 +179,7 @@
   }
 
   .prose a:not(.not-prose *) {
-    @apply text-terracotta-500 underline hover:text-terracotta-600 transition-colors;
+    @apply text-terracotta-600 font-medium underline hover:text-terracotta-700 transition-colors;
   }
 }
 
@@ -286,11 +286,17 @@ a:focus-visible, summary:focus-visible, button:focus-visible {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: 1.25rem;
+  padding: 0.875rem;
   border: 1px solid var(--color-sand-300);
   border-radius: 1.25rem;
   background: #fffcf8;
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+@media (min-width: 640px) {
+  .age-card {
+    padding: 1.25rem;
+  }
 }
 
 .age-card:hover {

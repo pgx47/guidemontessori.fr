@@ -4,12 +4,93 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getNews, type Entry } from '../../lib/content';
 
 export async function getStaticPaths() {
+  // Maillage interne « articles liés » déterministe : recouvrement de
+  // mots-clés (titre + keywords), repli sur la proximité chronologique pour
+  // compléter à 3, puis passe de réparation garantissant qu'aucune page ne
+  // reste sans lien entrant depuis une autre page de la même section. Aucun
+  // aléa : le build est reproductible. (Dans une section, la catégorie est
+  // uniforme, le critère « même catégorie » est donc trivialement satisfait.)
+  const STOPWORDS = new Set([
+    'le', 'la', 'les', 'des', 'une', 'un', 'et', 'ou', 'à', 'de', 'du', 'pour', 'avec', 'dans', 'sur',
+    'au', 'aux', 'en', 'que', 'qui', 'quoi', 'comment', 'pourquoi', 'est', 'sont', 'son', 'sa', 'ses',
+    'ce', 'cette', 'vos', 'votre', 'mon', 'ma', 'mes', 'par', 'plus', 'tout', 'tous', 'chez', 'the',
+    'and', 'of',
+  ]);
+  const tokens = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .split(/[^a-z0-9]+/)
+      .filter((t) => t.length >= 3 && !STOPWORDS.has(t));
+  const bag = (e: Entry) => new Set([...tokens(e.data.title), ...e.data.keywords.flatMap((k) => tokens(k))]);
+  const overlap = (a: Set<string>, b: Set<string>) => [...a].filter((t) => b.has(t)).length;
+
+  const pickRelated = (self: Entry, all: Entry[]): Entry[] => {
+    const selfBag = bag(self);
+    return all
+      .filter((e) => e.id !== self.id)
+      .map((e) => ({ e, score: overlap(selfBag, bag(e)) }))
+      .sort(
+        (a, b) =>
+          b.score - a.score ||
+          Math.abs(a.e.data.publishDate.valueOf() - self.data.publishDate.valueOf()) -
+            Math.abs(b.e.data.publishDate.valueOf() - self.data.publishDate.valueOf()) ||
+          b.e.data.publishDate.valueOf() - a.e.data.publishDate.valueOf() ||
+          a.e.id.localeCompare(b.e.id),
+      )
+      .slice(0, 3)
+      .map(({ e }) => e);
+  };
+
+  // Le graphe est construit une fois pour toute la section : la passe de
+  // réparation doit voir les liens entrants de toutes les pages, pas seulement
+  // ceux de la page en cours.
+  const buildRelatedMap = (all: Entry[]): Map<string, Entry[]> => {
+    const map = new Map<string, Entry[]>(all.map((e) => [e.id, pickRelated(e, all)] as [string, Entry[]]));
+    for (let pass = 0; pass < 5; pass++) {
+      const incoming = new Map<string, number>(all.map((e) => [e.id, 0] as [string, number]));
+      for (const list of map.values()) for (const r of list) incoming.set(r.id, (incoming.get(r.id) ?? 0) + 1);
+      const orphans = all.filter((e) => incoming.get(e.id) === 0);
+      if (!orphans.length) break;
+      for (const o of orphans) {
+        // Donateur : la page la plus proche chronologiquement (ordre stable).
+        const donor = all
+          .filter((d) => d.id !== o.id && (map.get(d.id)?.length ?? 0) > 0)
+          .sort(
+            (a, b) =>
+              Math.abs(a.data.publishDate.valueOf() - o.data.publishDate.valueOf()) -
+                Math.abs(b.data.publishDate.valueOf() - o.data.publishDate.valueOf()) || a.id.localeCompare(b.id),
+          )[0];
+        if (!donor) break;
+        const list = map.get(donor.id)!;
+        // On retire le lien dont la cible a le plus d'entrants (au dernier
+        // rang en cas d'égalité) pour ne jamais priver une cible faiblement
+        // liée de son unique lien entrant.
+        let dropIdx = list.length - 1;
+        let best = -1;
+        list.forEach((r, i) => {
+          const inc = incoming.get(r.id) ?? 0;
+          if (inc >= best) {
+            best = inc;
+            dropIdx = i;
+          }
+        });
+        list[dropIdx] = o;
+      }
+    }
+    return map;
+  };
+
   const all = await getNews();
-  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+  const relatedMap = buildRelatedMap(all);
+  return all.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, all, related: relatedMap.get(entry.id) ?? [] },
+  }));
 }
 
-const { entry, all } = Astro.props as { entry: Entry; all: Entry[] };
-const related = all.filter((e) => e.id !== entry.id).slice(0, 3);
+const { entry, all, related } = Astro.props as { entry: Entry; all: Entry[]; related: Entry[] };
 const { Content } = await render(entry);
 ---
 

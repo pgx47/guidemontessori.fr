@@ -74,7 +74,7 @@ if (heroImage) {
   <article class="min-h-screen py-12" style="background-color: #fffcf8" itemscope itemtype="https://schema.org/Article">
     <div class="mx-auto max-w-3xl px-4">
       <nav class="mb-8 text-sm text-gray-500" aria-label="Fil d'Ariane">
-        <ol class="flex flex-wrap items-center" itemscope itemtype="https://schema.org/BreadcrumbList">
+        <ol class="flex flex-wrap items-center gap-1.5" itemscope itemtype="https://schema.org/BreadcrumbList">
           <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
             <a href="/" itemprop="item" class="hover:text-sage-600"><span itemprop="name">Accueil</span></a><span aria-hidden="true"> / </span><meta itemprop="position" content="1" />
           </li>
@@ -113,11 +113,11 @@ if (heroImage) {
       {toc.length > 1 && (
         <nav class="mb-10 rounded-2xl border border-stone-200 bg-[#FBF9F5] p-6" aria-label="Sommaire">
           <p class="mb-3 text-xs font-extrabold uppercase tracking-widest text-terracotta-600">Sommaire de l'article</p>
-          <ol class="space-y-2 text-sm text-gray-700">
+          <ol class="space-y-1 text-sm text-gray-700">
             {toc.map((h, i) => (
               <li>
-                <a href={`#${h.slug}`} class="flex items-baseline gap-2 transition-colors hover:text-terracotta-600">
-                  <span class="text-xs font-bold text-terracotta-500">{i + 1}.</span>
+                <a href={`#${h.slug}`} class="flex items-baseline gap-2 py-1 transition-colors hover:text-terracotta-600">
+                  <span class="text-xs font-bold text-terracotta-600">{i + 1}.</span>
                   <span>{h.text}</span>
                 </a>
               </li>
@@ -159,12 +159,11 @@ if (heroImage) {
               href={affiliateUrl(amazonUrl)}
               target="_blank"
               rel="nofollow sponsored noopener"
-              class="inline-block rounded-full px-8 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
-              style="background: linear-gradient(135deg, #e8956a, #d4764e)"
+              class="inline-block rounded-full bg-terracotta-600 px-8 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-700 hover:shadow-xl"
             >
               Voir notre recommandation sur Amazon →
             </a>
-            <p class="mt-4 text-xs text-gray-400">
+            <p class="mt-4 text-xs text-gray-600">
               En tant que Partenaire Amazon, nous percevons une rémunération sur les achats qualifiants. Cela ne change pas le prix pour vous.
             </p>
           </div>

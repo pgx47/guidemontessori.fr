@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import SeoSchema from '../components/SeoSchema.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { ogImagePath as ogCardFor } from '../lib/og';
 import { SITE } from '../site.config';
 
@@ -16,11 +17,34 @@ interface Props {
 }
 
 const { title, description = SITE.description, keywords = [], image, type = 'website', publishDate, updatedDate, noindex = false } = Astro.props;
-const fullTitle = title
-  ? `${title} | ${SITE.name}`.length <= 62
-    ? `${title} | ${SITE.name}`
-    : title
-  : SITE.title;
+
+/**
+ * Tronque proprement sur un mot : au-delà de la limite SERP, Google coupe au
+ * hasard et la marque disparaît. On garde donc toujours la marque dans le
+ * <title> et on coupe la meta description sur une frontière de mot.
+ */
+const clamp = (text: string, max: number): string => {
+  const clean = text.trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max + 1);
+  const space = cut.lastIndexOf(' ');
+  const body = cut.slice(0, space > max * 0.6 ? space : max);
+  return `${body.replace(/[\s,;:.!?…–-]+$/, '')}…`;
+};
+
+const TITLE_MAX = 60;
+const BRAND_SUFFIX = ` | ${SITE.name}`;
+// Priorité au texte de la page : on ne coupe jamais un nom de ville au milieu
+// d'un mot pour caser la marque. La marque reste dans le domaine affiché par
+// Google, on la sacrifie donc si le titre complet ne tient pas.
+const fullTitle = !title
+  ? clamp(SITE.title, TITLE_MAX - 1)
+  : `${title}${BRAND_SUFFIX}`.length <= TITLE_MAX
+    ? `${title}${BRAND_SUFFIX}`
+    : title.length <= TITLE_MAX
+      ? title
+      : clamp(title, TITLE_MAX - 1);
+const metaDescription = clamp(description, 158);
 const rawPath = Astro.url.pathname;
 const lastSegment = rawPath.split('/').filter(Boolean).pop() ?? '';
 const canonicalPath = rawPath.endsWith('/') || lastSegment.includes('.') ? rawPath : `${rawPath}/`;
@@ -35,7 +59,7 @@ const ogGenerated = Boolean(ogCard);
 const ogImage = new URL(ogImagePath, SITE.url).toString();
 const ogImageAlt = title ?? SITE.title;
 const robots = noindex
-  ? 'noindex, nofollow'
+  ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const nav = [
@@ -60,7 +84,7 @@ const legal = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
@@ -91,24 +115,26 @@ const legal = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://m.media-amazon.com" />
     <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/merriweather-400.woff2" as="font" type="font/woff2" crossorigin />
     {/* ArticleLayout émet son propre graphe complet : on n'ajoute pas de doublon. */}
     {type !== 'article' && <SeoSchema type="website" path={Astro.url.pathname} title={title} description={description} image={ogImage} />}
     <slot name="head" />
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
-    <script is:inline define:vars={{ gaId: SITE.gaId }}>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', gaId);
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied'
+      });
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
-    <header class="sticky top-0 z-50 border-b border-[#e8ddd0] bg-[#f5f0e8]/90 backdrop-blur-sm">
+    <header class="sticky top-0 z-[1100] border-b border-[#e8ddd0] bg-[#f5f0e8]/90 backdrop-blur-sm">
       <div class="relative mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
         <a href="/" class="flex items-center gap-2">
           <svg class="h-7 w-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -119,15 +145,15 @@ const legal = [
           <span class="font-serif text-xl font-bold text-sage-600 sm:text-2xl">GuideMontessori<span class="text-terracotta-500">.fr</span></span>
         </a>
         <nav class="hidden items-center gap-4 text-gray-600 lg:flex lg:gap-6">
-          {nav.map((l) => <a href={l.href} class="transition-colors hover:text-sage-600">{l.label}</a>)}
+          {nav.map((l) => <a href={l.href} class="px-1 py-2 transition-colors hover:text-sage-600">{l.label}</a>)}
           <details class="group relative">
-            <summary class="cursor-pointer transition-colors hover:text-sage-600">Livres</summary>
+            <summary class="cursor-pointer px-1 py-2 transition-colors hover:text-sage-600">Livres</summary>
             <div class="invisible absolute left-0 top-full min-w-[180px] rounded-lg bg-white py-2 opacity-0 shadow-lg transition-all duration-200 group-open:visible group-open:opacity-100">
               {books.map((l) => <a href={l.href} class="block px-4 py-2 text-sm hover:bg-sage-50">{l.label}</a>)}
             </div>
           </details>
-          <a href="/ecoles/" class="transition-colors hover:text-sage-600">Écoles</a>
-          <a href="/cadeaux/" class="transition-colors hover:text-sage-600">Cadeaux</a>
+          <a href="/ecoles/" class="px-1 py-2 transition-colors hover:text-sage-600">Écoles</a>
+          <a href="/cadeaux/" class="px-1 py-2 transition-colors hover:text-sage-600">Cadeaux</a>
           <a href="/bons-plans/" class="rounded-full bg-terracotta-600 px-4 py-1.5 text-sm font-bold text-white transition-colors hover:bg-terracotta-700">Promos</a>
         </nav>
         <details class="lg:hidden">
@@ -168,6 +194,15 @@ const legal = [
             <p class="mb-4 font-semibold text-sage-100">Informations Légales</p>
             <ul class="space-y-2 text-sm text-sage-300">
               {legal.map((l) => <li><a href={l.href} class="inline-block py-1.5 transition-colors hover:text-white">{l.label}</a></li>)}
+              <li>
+                <button
+                  type="button"
+                  data-consent-open
+                  class="cursor-pointer py-1.5 text-left transition-colors hover:text-white"
+                >
+                  Cookies
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -179,6 +214,7 @@ const legal = [
         </div>
       </div>
   </footer>
+  <ConsentBanner />
   <script>
     // Cloudflare Scrape Shield réécrit les `href="mailto:"` en
     // /cdn-cgi/l/email-protection#…, une route que Cloudflare Pages ne sert pas
@@ -188,6 +224,21 @@ const legal = [
       const { mailtoUser, mailtoDomain, mailtoQuery } = a.dataset;
       const address = mailtoUser ? `${mailtoUser}@${mailtoDomain}` : '';
       a.href = 'mail' + 'to:' + address + (mailtoQuery ? `?${mailtoQuery}` : '');
+    });
+
+    // Ferme les menus <details> ouverts du header au clic extérieur et sur Échap.
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node | null;
+      document.querySelectorAll<HTMLDetailsElement>('header details[open]').forEach((d) => {
+        if (!target || !d.contains(target)) d.removeAttribute('open');
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll<HTMLDetailsElement>('header details[open]').forEach((d) => {
+          d.removeAttribute('open');
+        });
+      }
     });
   </script>
   </body>

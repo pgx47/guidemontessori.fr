@@ -1,5 +1,6 @@
 import { getGuides, getNews } from '../lib/content';
 import { SITE } from '../site.config';
+import ecoles from '../data/ecoles.json';
 
 export const prerender = true;
 
@@ -39,6 +40,21 @@ export async function GET() {
   lines.push(
     `- [Annuaire des écoles Montessori en France](${SITE.url}/ecoles/): Trouvez une école ou une crèche Montessori près de chez vous, avec carte interactive et recherche par ville.`,
   );
+  // Index des pages villes : nom + URL, une ligne par page (pas de
+  // description, pour garder le fichier compact).
+  lines.push('');
+  lines.push('### Pages par ville');
+  lines.push('');
+  const vues = new Set<string>();
+  // Hub Paris : les pages /ecoles/paris-N/ (arrondissements) dépendent de
+  // /ecoles/paris/, qui n'est rattachée à aucun slug du JSON.
+  lines.push(`- [Écoles Montessori à Paris](${SITE.url}/ecoles/paris/)`);
+  for (const e of ecoles) {
+    const slug = e.slug_ville;
+    if (!slug || vues.has(slug)) continue;
+    vues.add(slug);
+    lines.push(`- [Écoles Montessori à ${e.ville}](${SITE.url}/ecoles/${slug}/)`);
+  }
   lines.push('');
 
   lines.push('## Livres');

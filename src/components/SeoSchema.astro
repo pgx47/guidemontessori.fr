@@ -53,6 +53,14 @@ const breadcrumbId = `${pageUrl}#breadcrumb`;
 const faqId = `${pageUrl}#faq`;
 const itemListId = `${pageUrl}#itemlist`;
 
+// Données réellement présentes dans le repo :
+// - email : pages contact / mentions légales / CGV / politique de confidentialité
+// - adresse postale de l'éditeur : mentions légales
+// - profil X : handle TWITTER_HANDLE défini dans BaseLayout.astro (twitter:site)
+// Aucun autre réseau social officiel n'existe dans le repo : ne rien inventer.
+const CONTACT_EMAIL = 'contact@guidemontessori.fr';
+const SOCIAL_PROFILES = ['https://twitter.com/guidemontessori'];
+
 const graph: Record<string, unknown>[] = [
   {
     '@id': orgId,
@@ -60,6 +68,20 @@ const graph: Record<string, unknown>[] = [
     name: SITE.name,
     url: SITE.url,
     logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '5 rue du Porche',
+      postalCode: '24560',
+      addressLocality: 'Issigeac',
+      addressCountry: 'FR',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: CONTACT_EMAIL,
+      availableLanguage: 'fr',
+    },
+    sameAs: SOCIAL_PROFILES,
   },
   {
     '@id': websiteId,

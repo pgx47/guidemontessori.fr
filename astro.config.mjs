@@ -30,6 +30,22 @@ for (const [prefix, dir] of [
   }
 }
 
+// Dernière modification des données dynamiques : les pages écoles sont
+// régénérées à chaque rafraîchissement de ecoles.json (mensuel) et les pages
+// bons plans à chaque refresh de deals.json (hebdomadaire) — le sitemap doit
+// refléter ces dates, pas seulement celles des contenus MDX.
+const dataLastmod = new Map();
+for (const [prefix, file] of [
+  ['/ecoles/', 'ecoles.json'],
+  ['/bons-plans/', 'deals.json'],
+]) {
+  try {
+    dataLastmod.set(prefix, fs.statSync(path.join(process.cwd(), 'src/data', file)).mtime);
+  } catch {
+    // Fichier absent : pas de lastmod pour ce préfixe.
+  }
+}
+
 export default defineConfig({
   site: 'https://www.guidemontessori.fr',
   trailingSlash: 'ignore',
@@ -38,10 +54,21 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      // Les pages /bons-plans/N/ (N ≥ 2) sont en `noindex` (pagination de
+      // promotions, contenu qui churn chaque semaine) : les exclure du sitemap
+      // évite l'incohérence « dans le sitemap mais noindex ».
       filter: (page) => !/\/bons-plans\/\d+\/$/.test(page),
       serialize(item) {
         const { pathname } = new URL(item.url);
-        const lastmod = contentDates.get(pathname);
+        let lastmod = contentDates.get(pathname);
+        if (!lastmod) {
+          for (const [prefix, date] of dataLastmod) {
+            if (pathname.startsWith(prefix)) {
+              lastmod = date;
+              break;
+            }
+          }
+        }
 
         let priority = 0.3;
         let changefreq = 'yearly';
@@ -54,6 +81,9 @@ export default defineConfig({
           changefreq = 'weekly';
         } else if (/^\/(lectures-parents|livres-enfants|bons-plans|cadeaux)\/$/.test(pathname)) {
           priority = 0.7;
+          changefreq = 'monthly';
+        } else if (/^\/bons-plans\/\d+\/$/.test(pathname)) {
+          priority = 0.4;
           changefreq = 'monthly';
         } else if (/^\/(articles|actualites)\/[^/]+\/$/.test(pathname)) {
           priority = 0.8;

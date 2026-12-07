@@ -14,6 +14,7 @@
  *
  * Contrat (consommé par BaseLayout) :
  *   /og/articles/<slug>.jpg, /og/actualites/<slug>.jpg, /og/default.jpg
+ *   /og/ecoles/<slug_ville>.jpg (une carte par ville de l'annuaire)
  *   1200×630, JPEG q82, < 180 Ko.
  */
 
@@ -379,6 +380,38 @@ async function main() {
     }
   }
 
+  // Cartes OG par ville de l'annuaire : /ecoles/<slug_ville>/ -> /og/ecoles/<slug_ville>.jpg
+  // Une seule source de vérité : src/data/ecoles.json (pas de carte par établissement,
+  // les slugs d'établissement sont calculés côté TS par src/lib/ecoles.ts).
+  const villesResults = [];
+  const ecolesJson = path.join(ROOT, 'src', 'data', 'ecoles.json');
+  if (fs.existsSync(ecolesJson)) {
+    const ecoles = JSON.parse(fs.readFileSync(ecolesJson, 'utf8'));
+    const villes = new Map();
+    for (const e of ecoles) {
+      if (e?.slug_ville && e?.ville && !villes.has(e.slug_ville)) {
+        villes.set(e.slug_ville, e.ville);
+      }
+    }
+    const ecolesOgDir = path.join(OG_DIR, 'ecoles');
+    fs.mkdirSync(ecolesOgDir, { recursive: true });
+
+    for (const [slugVille, ville] of [...villes.entries()].sort((a, b) =>
+      a[0].localeCompare(b[0]),
+    )) {
+      const outPath = path.join(ecolesOgDir, `${slugVille}.jpg`);
+      await generateBrandCard(outPath, { title: `Écoles Montessori à ${ville}`, emoji: '🏫' });
+
+      const size = fs.statSync(outPath).size;
+      totalBytes += size;
+      if (size > MAX_OG_KB * 1024) alerts.push(`ecoles/${slugVille} (${(size / 1024).toFixed(0)} Ko)`);
+      villesResults.push({ slug: slugVille, kb: (size / 1024).toFixed(0) });
+    }
+    console.log(`  [og] ${villesResults.length} cartes villes  ->  ecoles/<slug_ville>.jpg`);
+  } else {
+    console.warn('  [warn] src/data/ecoles.json absent : cartes villes ignorées');
+  }
+
   const defaultPath = await generateDefault();
   const defaultSize = fs.statSync(defaultPath).size;
   totalBytes += defaultSize;
@@ -400,10 +433,14 @@ async function main() {
 
   // Récapitulatif
   console.log('\n=== Récapitulatif ===');
-  console.log(`Images OG générées : ${ogResults.length + 1} (articles + default)`);
+  console.log(
+    `Images OG générées : ${ogResults.length + villesResults.length + 1} (${ogResults.length} articles + ${villesResults.length} villes + default)`,
+  );
   console.log(`Poids total OG     : ${(totalBytes / 1024).toFixed(0)} Ko`);
   console.log(`WebP générés       : ${webpGenerated} (${webpSkipped} déjà à jour)`);
-  console.log(`Cartes de marque (sans image source) : ${generatedCards.length}`);
+  console.log(
+    `Cartes de marque (sans image source) : ${generatedCards.length + villesResults.length} (${generatedCards.length} articles + ${villesResults.length} villes)`,
+  );
   if (generatedCards.length) console.log(`  -> ${generatedCards.join(', ')}`);
   if (alerts.length) {
     console.log(`\n⚠️  ALERTE poids > ${MAX_OG_KB} Ko : ${alerts.join(', ')}`);

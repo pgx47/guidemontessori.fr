@@ -230,8 +230,10 @@
       "keyword": "livre Montessori pour les parents",
       "type": "guide",
       "angle": "Par quel livre commencer : comparatif des ouvrages de référence (Montessori de la naissance à 3 ans, pédagogie scientifique), niveau de lecture et utilité concrète.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "livre-montessori-pour-les-parents-guide",
+      "publishedAt": "2026-12-07"
     },
     {
       "keyword": "bureau Montessori enfant 6 ans",

@@ -7,6 +7,25 @@ import data from '../../data/deals.json';
 
 const PER_PAGE = 12;
 
+interface Deal {
+  asin: string;
+  name: string;
+  image: string;
+  url: string;
+  price: string;
+  stars: number | null;
+  totalReviews: number | null;
+  isPrime: boolean;
+  isLimitedDeal: boolean;
+  isBestSeller: boolean;
+  isAmazonChoice: boolean;
+}
+
+interface Props {
+  pageNum: number;
+  deals: Deal[];
+}
+
 export function getStaticPaths() {
   const all = JSON.parse(readFileSync('src/data/deals.json', 'utf8')).deals;
   const pages = Math.ceil(all.length / 12);
@@ -16,7 +35,7 @@ export function getStaticPaths() {
   }));
 }
 
-const { pageNum, deals } = Astro.props;
+const { pageNum, deals } = Astro.props as Props;
 const updated = data.updated ? formatDate(new Date(data.updated)) : null;
 const total = Math.ceil(data.deals.length / PER_PAGE);
 ---

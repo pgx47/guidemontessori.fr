@@ -153,12 +153,12 @@ const itemList = {
 
   <script>
     const grid = document.getElementById('results-grid');
-    const cards = [...grid.querySelectorAll('[data-card]')];
     const emptyState = document.getElementById('empty-state');
     const showMore = document.getElementById('show-more');
+    const cards = grid ? [...grid.querySelectorAll<HTMLElement>('[data-card]')] : [];
     const PAGE_SIZE = 12;
-    let currentAge = 'all';
-    let currentBudget = 'all';
+    let currentAge: string | undefined = 'all';
+    let currentBudget: string | undefined = 'all';
     let showAll = false;
 
     function applySelection() {
@@ -176,15 +176,18 @@ const itemList = {
         }
         card.hidden = !show;
       }
-      emptyState.hidden = matches > 0;
-      showMore.hidden = showAll || matches <= PAGE_SIZE;
-      showMore.textContent = `Afficher les ${Math.max(0, matches - PAGE_SIZE)} autres cadeaux`;
+      if (emptyState) emptyState.hidden = matches > 0;
+      if (showMore) {
+        showMore.hidden = showAll || matches <= PAGE_SIZE;
+        showMore.textContent = `Afficher les ${Math.max(0, matches - PAGE_SIZE)} autres cadeaux`;
+      }
     }
 
     for (const group of ['filter-age', 'filter-budget']) {
       document.querySelectorAll(`#${group} button`).forEach((btn) => {
         btn.addEventListener('click', (event) => {
-          const target = event.currentTarget;
+          const target = event.currentTarget as HTMLButtonElement | null;
+          if (!target) return;
           document.querySelectorAll(`#${group} button`).forEach((b) => b.classList.remove('bg-sage-600', 'text-white', 'active'));
           target.classList.add('bg-sage-600', 'text-white', 'active');
           if (group === 'filter-age') currentAge = target.dataset.age;
@@ -195,7 +198,7 @@ const itemList = {
       });
     }
 
-    showMore.addEventListener('click', () => {
+    showMore?.addEventListener('click', () => {
       showAll = true;
       applySelection();
     });

@@ -8,14 +8,22 @@ on:
 jobs:
   cadeaux:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
       - run: pip install -r scripts/requirements.txt
+      - run: npm ci
       - env:
           SCRAPER_API_KEYS: ${{ secrets.SCRAPER_API_KEYS }}
           SCRAPER_API_KEY: ${{ secrets.SCRAPER_API_KEY }}
@@ -23,12 +31,19 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AMAZON_TAG: ${{ vars.AMAZON_TAG }}
         run: python scripts/fetch_cadeaux.py
+      - name: Validate build
+        run: |
+          npm run build
+          npm run check:site
+        env:
+          PUBLIC_AMAZON_TAG: ${{ vars.AMAZON_TAG }}
       - run: |
           git config user.name "bot-montessori"
           git config user.email "bot@guidemontessori.fr"
           git add src/data/cadeaux.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: update cadeaux du mois"
+          git pull --rebase --autostash
           git push
 
   deploy:

@@ -27,10 +27,15 @@ jobs:
   generate:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Historique complet : le rebase avant push doit trouver une base
+          # commune avec origin/main (deux crons peuvent se croiser).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -86,13 +91,20 @@ jobs:
         run: |
           git config user.name "bot-montessori"
           git config user.email "bot@guidemontessori.fr"
-          git add src/content public/images/photos public/og src/data/produits.json
-          for f in src/data/used_images.json src/data/image_credits.json; do
-            [ -f "$f" ] && git add "$f"
-          done
-          [ -d public/images/produits ] && git add public/images/produits
+          # N'ajouter que les fichiers réellement modifiés ou créés par les
+          # scripts (pas de git add global qui embarquerait des modifications
+          # étrangères). `git diff` couvre les modifiés, `git ls-files
+          # --others` les nouveaux non suivis.
+          {
+            git diff --name-only -z -- src/content public/images/photos public/og \
+              src/data/produits.json src/data/used_images.json src/data/image_credits.json \
+              public/images/produits
+            git ls-files --others --exclude-standard -z -- src/content public/images/photos \
+              public/og src/data/used_images.json src/data/image_credits.json public/images/produits
+          } | xargs -0 -r git add --
           git diff --cached --quiet && exit 0
           git commit -m "content: illustrations des articles sans photo"
+          git pull --rebase --autostash
           git push
 
   deploy:

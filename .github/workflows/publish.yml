@@ -20,10 +20,15 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Historique complet : le rebase avant push doit trouver une base
+          # commune avec origin/main (les crons peuvent se croiser).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v7
         with:
@@ -82,6 +87,7 @@ jobs:
           git add src/content/ scripts/topics.json src/data/produits.json public/images/generated/ public/images/produits/
           git diff --cached --quiet && exit 0
           git commit -m "content: nouvel article"
+          git pull --rebase --autostash
           git push
 
   deploy:

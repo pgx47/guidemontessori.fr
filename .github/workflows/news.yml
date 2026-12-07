@@ -8,10 +8,13 @@ on:
 jobs:
   news:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -52,6 +55,7 @@ jobs:
           git add src/content/news/ src/data/news_state.json src/data/produits.json public/images/generated/ public/images/produits/
           git diff --cached --quiet && exit 0
           git commit -m "content: brève actualité"
+          git pull --rebase --autostash
           git push
 
   deploy:

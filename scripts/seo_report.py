@@ -306,7 +306,7 @@ def fetch_analytics(session, token, site, start, end, dimensions):
         'dimensions': dimensions,
         'rowLimit': 5000,
     }
-    payload = gsc_request(session, token, 'POST', 'searchanalytics.query', site, body)
+    payload = gsc_request(session, token, 'POST', 'searchAnalytics/query', site, body)
     return payload.get('rows', [])
 
 

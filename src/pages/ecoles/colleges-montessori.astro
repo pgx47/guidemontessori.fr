@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { allEtablissements, urlEtablissement, type EtablissementSlugue } from '../../lib/ecoles';
+import { departementOf, dansLeDepartement } from '../../data/departements';
+
+/**
+ * Page catégorie : « collège Montessori » est une requête nationale qui ne peut
+ * pas être capturée par une page ville. On agrège ici les 31 collèges et
+ * 5 lycées de l'annuaire, groupés par département, avec le maillage vers les
+ * fiches d'établissement et les pages villes.
+ */
+const TOUS = allEtablissements();
+const COLLEGES = TOUS.filter((e) => e.amenity === 'Collège');
+const LYCEES = TOUS.filter((e) => e.amenity === 'Lycée');
+
+const parDepartement = (list: EtablissementSlugue[]) => {
+  const groupes = new Map<string, { nom: string; etablissements: EtablissementSlugue[] }>();
+  for (const e of list) {
+    const dept = departementOf(e.code_postal);
+    const key = dept?.code ?? '99';
+    if (!groupes.has(key)) groupes.set(key, { nom: dept?.nom ?? 'Autres', etablissements: [] });
+    groupes.get(key)!.etablissements.push(e);
+  }
+  return [...groupes.entries()]
+    .sort((a, b) => a[1].nom.localeCompare(b[1].nom, 'fr'))
+    .map(([code, v]) => ({ code, ...v }));
+};
+
+const deptColleges = parDepartement(COLLEGES);
+const deptLycees = parDepartement(LYCEES);
+const villesColleges = new Set(COLLEGES.map((e) => e.slug_ville)).size;
+
+const title = 'Collèges et lycées Montessori en France : annuaire';
+const description = `Annuaire des ${COLLEGES.length} collèges et ${LYCEES.length} lycées Montessori en France : adresses par département, présentation et accès aux fiches d'établissement.`;
+
+const base = 'https://www.guidemontessori.fr';
+
+const faq = [
+  {
+    question: "Combien y a-t-il de collèges Montessori en France ?",
+    answer: `Notre annuaire recense ${COLLEGES.length} collèges Montessori dans ${villesColleges} villes, ainsi que ${LYCEES.length} lycées. Ce nombre évolue à chaque mise à jour de l'annuaire.`,
+  },
+  {
+    question: 'Un collège Montessori est-il public ou privé ?',
+    answer:
+      "Les collèges recensés sont très majoritairement privés hors contrat ou sous contrat. La pédagogie Montessori n'est pas appliquée dans l'enseignement public en France, même si certains établissements publics s'en inspirent.",
+  },
+  {
+    question: "À quel âge entre-t-on au collège Montessori ?",
+    answer:
+      "Le collège correspond aux classes de 6e à 3e, soit environ 11 à 15 ans. Les établissements Montessori prolongent souvent la pédagogie de l'école élémentaire avec du travail en petits groupes et des projets autonomes.",
+  },
+  {
+    question: "Comment vérifier qu'un collège applique vraiment Montessori ?",
+    answer:
+      "Demandez à visiter l'établissement en journée, à rencontrer l'équipe et à voir le matériel utilisé pour la tranche d'âge concernée. Un collège Montessori parle de travail autonome, de mélange d'âges et de suivi individuel, pas seulement d'un nom sur une plaquette.",
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Écoles', item: `${base}/ecoles/` },
+        { '@type': 'ListItem', position: 3, name: 'Collèges et lycées Montessori', item: `${base}/ecoles/colleges-montessori/` },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Collèges Montessori en France',
+      numberOfItems: COLLEGES.length,
+      itemListElement: COLLEGES.map((e, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'MiddleSchool',
+          name: e.nom,
+          url: `${base}${urlEtablissement(e)}`,
+          address: {
+            '@type': 'PostalAddress',
+            ...(e.adresse ? { streetAddress: e.adresse } : {}),
+            ...(e.code_postal ? { postalCode: e.code_postal } : {}),
+            addressLocality: e.ville,
+            addressCountry: 'FR',
+          },
+        },
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} type="website">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-gray-600" aria-label="Fil d'Ariane">
+      <a href="/" class="hover:text-sage-700">Accueil</a><span aria-hidden="true">›</span>
+      <a href="/ecoles/" class="hover:text-sage-700">Écoles</a><span aria-hidden="true">›</span>
+      <span class="text-gray-800">Collèges et lycées</span>
+    </nav>
+
+    <h1 class="mb-4 text-3xl font-bold text-gray-900">Collèges et lycées Montessori en France</h1>
+    <p class="mb-4 text-gray-700">
+      {COLLEGES.length} collèges et {LYCEES.length} lycées Montessori sont recensés dans notre annuaire, répartis dans
+      {' '}{villesColleges} villes. La liste ci-dessous est groupée par département, avec un lien vers la fiche de chaque
+      établissement et vers les autres écoles Montessori de la même ville.
+    </p>
+    <p class="mb-10 text-sm text-gray-600">
+      Les informations proviennent d'annuaires publics. Confirmez les niveaux réellement ouverts, les tarifs et les
+      places disponibles directement auprès de l'établissement avant une inscription.
+    </p>
+
+    <section class="mb-12">
+      <h2 class="mb-5 font-serif text-2xl font-bold text-gray-900">Les collèges Montessori, département par département</h2>
+      <div class="space-y-8">
+        {deptColleges.map((d) => (
+          <div>
+            <h3 class="mb-3 text-lg font-bold text-sage-700">
+              {d.nom} <span class="text-sm font-normal text-gray-600">({d.code})</span>
+            </h3>
+            <ul class="space-y-2">
+              {d.etablissements.map((e) => (
+                <li class="rounded-xl border border-gray-200 bg-white px-4 py-3">
+                  <a href={urlEtablissement(e)} class="font-semibold text-gray-800 hover:text-terracotta-600 hover:underline">
+                    {e.nom}
+                  </a>
+                  <p class="mt-1 text-xs text-gray-600">
+                    {e.adresse && <>{e.adresse} · </>}
+                    <a href={`/ecoles/${e.slug_ville}/`} class="hover:text-sage-700 hover:underline">
+                      {e.ville} {e.code_postal}
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {deptLycees.length > 0 && (
+      <section class="mb-12">
+        <h2 class="mb-5 font-serif text-2xl font-bold text-gray-900">Les lycées Montessori</h2>
+        <p class="mb-4 text-sm text-gray-700">
+          Les lycées Montessori sont rares en France : {LYCEES.length} établissements seulement figurent dans notre
+          annuaire. La plupart prennent la suite d'un collège Montessori du même département.
+        </p>
+        <ul class="space-y-2">
+          {deptLycees.flatMap((d) => d.etablissements).map((e) => (
+            <li class="rounded-xl border border-gray-200 bg-white px-4 py-3">
+              <a href={urlEtablissement(e)} class="font-semibold text-gray-800 hover:text-terracotta-600 hover:underline">
+                {e.nom}
+              </a>
+              <p class="mt-1 text-xs text-gray-600">
+                {e.adresse && <>{e.adresse} · </>}
+                <a href={`/ecoles/${e.slug_ville}/`} class="hover:text-sage-700 hover:underline">
+                  {e.ville} {e.code_postal}
+                </a>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="mb-12 rounded-2xl border border-gray-200 bg-gray-50 p-6">
+      <h2 class="mb-3 font-serif text-xl font-bold text-gray-900">Continuer après le collège</h2>
+      <p class="mb-4 text-sm leading-relaxed text-gray-700">
+        Le passage au collège est souvent le premier point de rupture dans un parcours Montessori : peu
+        d'établissements poursuivent au-delà de l'école élémentaire, et tous ne proposent pas le brevet. Vérifiez
+        auprès de chaque établissement quels niveaux sont réellement ouverts à la rentrée, du CP à la 3e.
+      </p>
+      <p class="text-sm leading-relaxed text-gray-700">
+        Pour situer une école élémentaire avant le collège, consultez{' '}
+        <a href="/ecoles/" class="text-terracotta-600 underline hover:text-terracotta-700">l'annuaire complet par ville</a>
+        {' '}ou les guides sur{' '}
+        <a href="/articles/" class="text-terracotta-600 underline hover:text-terracotta-700">la pédagogie Montessori à la maison</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="mb-4 font-serif text-xl font-bold text-gray-900">Questions fréquentes</h2>
+      <dl class="space-y-4">
+        {faq.map((f) => (
+          <div class="rounded-xl border border-gray-200 bg-white p-5">
+            <dt class="font-semibold text-gray-900">{f.question}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-gray-700">{f.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <p class="mt-10 text-center text-sm">
+      <a href="/ecoles/" class="text-sage-700 hover:underline">← Annuaire des écoles Montessori</a>
+    </p>
+  </div>
+</BaseLayout>

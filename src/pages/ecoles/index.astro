@@ -4,6 +4,8 @@ import ecoles from '../../data/ecoles.json';
 import { coords } from '../../lib/coords';
 import { SITE } from '../../site.config';
 
+const secundaires = ecoles.filter((e) => e.amenity === 'Collège' || e.amenity === 'Lycée').length;
+
 const byVille = new Map<string, { nom: string; cp: string; ecoles: number; college: number }>();
 // Paris est un cas particulier : les établissements sont rattachés à leur
 // arrondissement (/ecoles/paris-15e/…), mais l'annuaire doit présenter une
@@ -58,6 +60,17 @@ const itemList = {
       Les fiches viennent d’annuaires publics : confirmez les horaires, les tarifs
       et les places directement auprès de l’école avant une inscription.
     </p>
+
+    <a
+      href="/ecoles/colleges-montessori/"
+      class="mb-10 flex items-center justify-between gap-3 rounded-2xl border border-sage-200 bg-sage-50 px-5 py-4 transition-colors hover:border-sage-300"
+    >
+      <span>
+        <span class="block font-semibold text-gray-800">Vous cherchez un collège ou un lycée Montessori ?</span>
+        <span class="block text-sm text-gray-600">Les {secundaires} établissements recensés, département par département.</span>
+      </span>
+      <span class="shrink-0 text-sage-700" aria-hidden="true">→</span>
+    </a>
 
     <div id="map" class="mb-10 h-80 w-full rounded-2xl border border-sage-200 shadow-sm sm:h-96"></div>
 

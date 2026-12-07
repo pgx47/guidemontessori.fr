@@ -26,6 +26,11 @@ ne jamais élaguer les données sur un 404 navigateur seul.
 ## Layout
 - Guides → `src/content/guides/*.mdx` → `/articles/<slug>/` (legacy URLs preserved)
 - News → `src/content/news/*.mdx` → `/actualites/<slug>/`
+- Écoles → `src/data/ecoles.json` → `/ecoles/<ville>/` (annuaire) et
+  `/ecoles/<ville>/<etablissement>/` (fiche). Les slugs d'établissement sont
+  calculés par `src/lib/ecoles.ts` (stables, dérivés du nom, suffixés par un
+  hash de `osm_id` s'il y a collision dans une ville). Pas de coordonnées GPS
+  dans les données : ne jamais inventer de `geo` dans le JSON-LD.
 - Products in MDX: `<AffiliateBox asin nom pointsForts pointsFaibles />`; tag in `src/site.config.ts` (`PUBLIC_AMAZON_TAG` env override)
 - `_legacy/` = original Next.js sources pulled from 192.168.1.200 (gitignored, contains a hardcoded ScraperAPI key)
 

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AffiliateBox from '../../components/AffiliateBox.astro';
 import ecoles from '../../data/ecoles.json';
 import { coords } from '../../lib/coords';
+import { etablissementsDeVille, urlEtablissement } from '../../lib/ecoles';
 import { departementOf, dansLeDepartement } from '../../data/departements';
 
 export function getStaticPaths() {
@@ -32,7 +33,7 @@ export function getStaticPaths() {
     }));
 
   return villes.map((v) => {
-    const list = ecoles.filter((e) => e.slug_ville === v);
+    const list = etablissementsDeVille(v);
     const here = coords[v];
     const near = here
       ? nodes
@@ -298,7 +299,9 @@ const schema = {
             <tbody>
               {list.map((e) => (
                 <tr class="border-b border-gray-200 align-top">
-                  <td class="py-3 pr-4 font-medium text-gray-900">{e.nom}</td>
+                  <td class="py-3 pr-4 font-medium text-gray-900">
+                    <a href={urlEtablissement(e)} class="hover:text-terracotta-600 hover:underline">{e.nom}</a>
+                  </td>
                   <td class="py-3 pr-4 text-gray-700">
                     {e.amenity === 'Collège' ? 'Collège' : e.amenity === 'Lycée' ? 'Lycée' : e.amenity === 'kindergarten' ? 'Maternelle' : 'École'}
                   </td>
@@ -334,6 +337,12 @@ const schema = {
               Site de l'établissement →
             </a>
           )}
+          <a
+            href={urlEtablissement(e)}
+            class="mt-3 inline-block text-sm font-semibold text-terracotta-600 underline hover:text-terracotta-700"
+          >
+            Voir la fiche de l'établissement →
+          </a>
         </article>
       ))}
     </div>

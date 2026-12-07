@@ -1,0 +1,174 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { allEtablissements, etablissementsDeVille, typeLabel, urlEtablissement, type EtablissementSlugue } from '../../../lib/ecoles';
+import { departementOf, dansLeDepartement } from '../../../data/departements';
+
+export async function getStaticPaths() {
+  // Trois guides récents pour le maillage sortant : ils existent forcement,
+  // on ne code aucun slug en dur.
+  const guides = (await getCollection('guides', ({ data }) => !data.draft))
+    .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+    .slice(0, 3)
+    .map((g) => ({ id: g.id, title: g.data.title }));
+
+  return allEtablissements().map((ecole) => ({
+    params: { ville: ecole.slug_ville, etablissement: ecole.slug },
+    props: {
+      ecole,
+      siblings: etablissementsDeVille(ecole.slug_ville).filter((s) => s.slug !== ecole.slug),
+      villeName: ecole.ville,
+      guides,
+    },
+  }));
+}
+
+const { ecole, siblings, villeName, guides } = Astro.props as {
+  ecole: EtablissementSlugue;
+  siblings: EtablissementSlugue[];
+  villeName: string;
+  guides: Array<{ id: string; title: string }>;
+};
+const departement = departementOf(ecole.code_postal);
+const type = typeLabel(ecole.amenity);
+const urlVille = `/ecoles/${ecole.slug_ville}/`;
+const titre = `${ecole.nom} — ${villeName}`;
+const description = ecole.description_ia.length > 60 ? ecole.description_ia : `${ecole.nom} à ${villeName} : adresse, type d'établissement et présentation.`;
+const base = 'https://www.guidemontessori.fr';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Écoles', item: `${base}/ecoles/` },
+        { '@type': 'ListItem', position: 3, name: villeName, item: `${base}${urlVille}` },
+        { '@type': 'ListItem', position: 4, name: ecole.nom, item: `${base}${urlEtablissement(ecole)}` },
+      ],
+    },
+    {
+      '@type': 'EducationalOrganization',
+      name: ecole.nom,
+      address: {
+        '@type': 'PostalAddress',
+        ...(ecole.adresse ? { streetAddress: ecole.adresse } : {}),
+        ...(ecole.code_postal ? { postalCode: ecole.code_postal } : {}),
+        addressLocality: ecole.ville,
+        addressCountry: 'FR',
+      },
+      areaServed: { '@type': 'City', name: villeName },
+      ...(ecole.site ? { url: ecole.site } : {}),
+    },
+  ],
+};
+---
+
+<BaseLayout title={titre} description={description} type="website">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <nav class="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-gray-600" aria-label="Fil d'Ariane">
+      <a href="/" class="hover:text-sage-700">Accueil</a><span aria-hidden="true">›</span>
+      <a href="/ecoles/" class="hover:text-sage-700">Écoles</a><span aria-hidden="true">›</span>
+      <a href={urlVille} class="hover:text-sage-700">{villeName}</a><span aria-hidden="true">›</span>
+      <span class="text-gray-800">{ecole.nom}</span>
+    </nav>
+
+    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-terracotta-600">{type} Montessori</p>
+    <h1 class="mb-4 text-3xl font-bold text-gray-900">{ecole.nom}</h1>
+    <p class="mb-10 text-gray-700">
+      {type} situé{ecole.amenity === 'Collège' || ecole.amenity === 'Lycée' ? '' : 'e'} à {villeName}
+      {ecole.code_postal && ` (${ecole.code_postal})`}{departement && `, ${dansLeDepartement(departement.nom)}`}.
+    </p>
+
+    <section class="mb-12 rounded-2xl border border-gray-200 bg-gray-50 p-6" aria-labelledby="infos-pratiques">
+      <h2 id="infos-pratiques" class="mb-4 font-serif text-xl font-bold text-gray-900">Informations pratiques</h2>
+      <dl class="space-y-3 text-sm">
+        <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+          <dt class="w-32 shrink-0 font-semibold text-gray-700">Type</dt>
+          <dd class="text-gray-800">{type} Montessori</dd>
+        </div>
+        {ecole.adresse && (
+          <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt class="w-32 shrink-0 font-semibold text-gray-700">Adresse</dt>
+            <dd class="text-gray-800">{ecole.adresse}</dd>
+          </div>
+        )}
+        <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+          <dt class="w-32 shrink-0 font-semibold text-gray-700">Ville</dt>
+          <dd class="text-gray-800">
+            <a href={urlVille} class="text-terracotta-600 underline hover:text-terracotta-700">
+              Écoles Montessori à {villeName}
+            </a>
+            {ecole.code_postal && ` · ${ecole.code_postal}`}
+          </dd>
+        </div>
+        {departement && (
+          <div class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+            <dt class="w-32 shrink-0 font-semibold text-gray-700">Département</dt>
+            <dd class="text-gray-800">{departement.nom} ({departement.code})</dd>
+          </div>
+        )}
+      </dl>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="mb-3 font-serif text-xl font-bold text-gray-900">L'établissement en bref</h2>
+      <p class="mb-4 leading-relaxed text-gray-700">{ecole.description_ia}</p>
+      {ecole.avantages?.length > 0 && (
+        <ul class="mt-4 space-y-2 text-sm text-gray-700">
+          {ecole.avantages.map((a) => <li class="flex gap-2"><span class="text-sage-700" aria-hidden="true">✓</span><span>{a}</span></li>)}
+        </ul>
+      )}
+    </section>
+
+    <section class="mb-12">
+      <h2 class="mb-4 font-serif text-xl font-bold text-gray-900">
+        {siblings.length > 0 ? `Autres établissements à ${villeName}` : `Écoles Montessori à ${villeName}`}
+      </h2>
+      <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {siblings.map((s) => (
+          <li>
+            <a
+              href={urlEtablissement(s)}
+              class="flex flex-col gap-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm transition-colors hover:border-sage-300 hover:bg-sage-50"
+            >
+              <span class="font-semibold text-gray-800">{s.nom}</span>
+              <span class="text-xs text-gray-500">{typeLabel(s.amenity)}</span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            href={urlVille}
+            class="flex flex-col gap-1 rounded-xl border border-terracotta-200 bg-terracotta-50 px-4 py-3 text-sm transition-colors hover:border-terracotta-300"
+          >
+            <span class="font-semibold text-gray-800">Toutes les écoles de {villeName}</span>
+            <span class="text-xs text-gray-600">Adresses et présentation</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="mb-4 font-serif text-xl font-bold text-gray-900">Préparer la rentrée</h2>
+      <ul class="space-y-2 text-sm">
+        {guides.map((g) => (
+          <li>
+            <a href={`/articles/${g.id}/`} class="text-terracotta-600 underline hover:text-terracotta-700">
+              {g.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="mt-10 text-center text-sm">
+      <a href={urlVille} class="text-sage-700 hover:underline">← Écoles Montessori à {villeName}</a>
+      {' · '}
+      <a href="/ecoles/" class="text-sage-700 hover:underline">Toutes les villes</a>
+    </p>
+  </div>
+</BaseLayout>

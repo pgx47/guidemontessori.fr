@@ -4,6 +4,14 @@ on:
   schedule:
     - cron: '0 7 * * 1'   # lundi 07:00 UTC
   workflow_dispatch:
+    inputs:
+      delete_sitemap:
+        description: >-
+          URL d''un sitemap obsolète à supprimer de Search Console
+          (optionnel, action ponctuelle manuelle ; laisser vide pour le
+          rapport seul — jamais de suppression dans le run planifié)
+        required: false
+        default: ''
 
 jobs:
   report:
@@ -23,4 +31,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_API_URL: ${{ github.api_url }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python scripts/seo_report.py
+          DELETE_SITEMAP: ${{ github.event.inputs.delete_sitemap }}
+        run: |
+          args=()
+          if [ -n "$DELETE_SITEMAP" ]; then
+            args+=(--delete-sitemap "$DELETE_SITEMAP")
+          fi
+          python scripts/seo_report.py "${args[@]}"

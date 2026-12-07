@@ -34,6 +34,28 @@ TOP_QUERIES = 15
 TOP_PAGES = 10
 DROPPED_PAGES = 10
 
+# Seuils « quick wins » calibrés pour un site jeune : lors du premier rapport
+# (décembre 2026), 2 004 impressions et 5 clics sur 28 jours — aucune requête
+# n'atteignait 50 impressions, la section était systématiquement vide. Ces
+# seuils seront remontés vers les valeurs « site établi » (position 4-15,
+# ≥ 50 impressions) quand le trafic aura grossi.
+QUICK_WINS_POSITION_RANGE = (4, 20)
+QUICK_WINS_MIN_IMPRESSIONS = 10
+# Requêtes sans clic et opportunités : mêmes planchers que les quick wins,
+# pour d'autres signaux (décalage d'intention, proximité de la page 1).
+ZERO_CLICK_MIN_IMPRESSIONS = 10
+ZERO_CLICK_LIMIT = 15
+OPPORTUNITY_POSITION_RANGE = (11, 30)
+OPPORTUNITY_MIN_IMPRESSIONS = 10
+OPPORTUNITY_LIMIT = 15
+
+# Sitemaps actifs du site (sitemap Astro servi par Cloudflare Pages) : jamais
+# supprimables via --delete-sitemap, même par erreur de copier-coller.
+SITEMAP_WHITELIST = (
+    'https://www.guidemontessori.fr/sitemap-index.xml',
+    'https://www.guidemontessori.fr/sitemap-0.xml',
+)
+
 
 # ---------------------------------------------------------------------------
 # Calculs (fonctions pures, testées dans scripts/tests/test_seo_report.py)
@@ -78,8 +100,9 @@ def esc(text):
     return str(text).replace('|', '\\|')
 
 
-def quick_wins(rows, min_impressions=50, position_range=(4, 15)):
-    """Requêtes proches de la première page : position 4-15, >= 50 impressions."""
+def quick_wins(rows, min_impressions=QUICK_WINS_MIN_IMPRESSIONS,
+               position_range=QUICK_WINS_POSITION_RANGE):
+    """Requêtes proches de la première page (seuils du site jeune : 4-20, ≥ 10)."""
     low, high = position_range
     selected = [
         row for row in rows
@@ -88,6 +111,65 @@ def quick_wins(rows, min_impressions=50, position_range=(4, 15)):
     ]
     selected.sort(key=lambda row: (-row.get('impressions', 0), row.get('position', 0)))
     return selected[:TOP_QUERIES]
+
+
+def zero_click_queries(rows, min_impressions=ZERO_CLICK_MIN_IMPRESSIONS,
+                       limit=ZERO_CLICK_LIMIT):
+    """Requêtes vues mais jamais cliquées : décalage d'intention probable.
+
+    Le contenu existe et Google l'expose, mais il ne répond pas à la requête
+    ou ce n'est pas la bonne page qui sort — le signal à traiter chaque
+    semaine sur un site neuf.
+    """
+    selected = [
+        row for row in rows
+        if row.get('clicks', 0) == 0 and row.get('impressions', 0) >= min_impressions
+    ]
+    selected.sort(key=lambda row: -row.get('impressions', 0))
+    return selected[:limit]
+
+
+def opportunities(rows, excluded=(), position_range=OPPORTUNITY_POSITION_RANGE,
+                  min_impressions=OPPORTUNITY_MIN_IMPRESSIONS, limit=OPPORTUNITY_LIMIT):
+    """Requêtes en positions 11-30 avec assez de volume pour entrer en page 1.
+
+    `excluded` : noms de requêtes déjà listées dans « Requêtes sans clic » —
+    une requête ne doit apparaître que dans une seule section, et le signal
+    prioritaire (aucun clic) prime sur la position.
+    """
+    low, high = position_range
+    selected = [
+        row for row in rows
+        if row['keys'][0] not in excluded
+        and row.get('impressions', 0) >= min_impressions
+        and low <= row.get('position', 0) <= high
+    ]
+    selected.sort(key=lambda row: -row.get('impressions', 0))
+    return selected[:limit]
+
+
+def sitemap_delete_rejection(url, whitelist=SITEMAP_WHITELIST):
+    """Raison de refus (str) si `url` est un sitemap actif du site, sinon None."""
+    normalized = {candidate.rstrip('/') for candidate in whitelist}
+    if url.rstrip('/') in normalized:
+        return (f'Refus : {url} fait partie du sitemap courant du site '
+                '(sitemap Astro actif, géré par le déploiement).')
+    return None
+
+
+def run_delete_sitemap(session, token, site, url):
+    """Supprime un sitemap via l'API GSC ; code non nul en cas d'échec."""
+    rejection = sitemap_delete_rejection(url)
+    if rejection:
+        print(f'::error::{rejection}')
+        return 1
+    try:
+        gsc_request(session, token, 'DELETE', f'sitemaps/{quote(url, safe="")}', site)
+    except GscError as error:
+        print(f'::error::Suppression du sitemap impossible : {error}')
+        return 1
+    print(f'Sitemap supprimé : {url}')
+    return 0
 
 
 def dropped_pages(current_rows, previous_rows, limit=DROPPED_PAGES):
@@ -209,6 +291,7 @@ def sitemaps_section(items):
 
 def build_report(data):
     """Assemble le markdown complet. `data` = dictionnaire de sections."""
+    low, high = QUICK_WINS_POSITION_RANGE
     parts = [
         f'# 📊 Rapport SEO hebdomadaire — {data["site_label"]}',
         '',
@@ -230,9 +313,27 @@ def build_report(data):
         '',
         data['dropped'],
         '',
-        '## 🎯 Quick wins (position 4-15, ≥ 50 impressions)',
+        f'## 🎯 Quick wins (position {low}-{high}, '
+        f'≥ {QUICK_WINS_MIN_IMPRESSIONS} impressions)',
         '',
         data['wins'],
+        '',
+        f'## 🔍 Requêtes sans clic (≥ {ZERO_CLICK_MIN_IMPRESSIONS} impressions, 0 clic)',
+        '',
+        data['zero_clicks'],
+        '',
+        '_Décalage d\u2019intention : le contenu existe et est exposé, mais il ne '
+        'répond pas à la requête (ou ce n\u2019est pas la bonne page qui sort)._',
+        '',
+        f'## 🧭 Opportunités (position {OPPORTUNITY_POSITION_RANGE[0]}-'
+        f'{OPPORTUNITY_POSITION_RANGE[1]}, '
+        f'≥ {OPPORTUNITY_MIN_IMPRESSIONS} impressions)',
+        '',
+        data['opportunities'],
+        '',
+        '_Zone où un contenu dédié ou un meilleur maillage peut faire entrer la '
+        'requête en page 1. Les requêtes déjà listées dans « Requêtes sans clic » '
+        'n\u2019apparaissent pas ici._',
         '',
         '## 🗺️ Sitemaps',
         '',
@@ -441,6 +542,11 @@ def collect_data(token, site):
     current_pages = fetch_analytics(session, token, site, start, end, ['page'])
     previous_pages = fetch_analytics(session, token, site, prev_start, prev_end, ['page'])
 
+    zero_click_rows = zero_click_queries(current_queries)
+    # Une requête sans clic n'apparaît jamais aussi dans « Opportunités » :
+    # le signal « 0 clic » prime sur la position.
+    zero_click_names = {row['keys'][0] for row in zero_click_rows}
+
     return {
         'site_label': site.removeprefix('sc-domain:'),
         'current_range': current_range,
@@ -450,6 +556,9 @@ def collect_data(token, site):
         'pages': pages_section(current_pages[:TOP_PAGES], with_ctr=True),
         'dropped': dropped_section(dropped_pages(current_pages, previous_pages)),
         'wins': queries_section(quick_wins(current_queries)),
+        'zero_clicks': queries_section(zero_click_rows),
+        'opportunities': queries_section(
+            opportunities(current_queries, excluded=zero_click_names)),
         'sitemaps': sitemaps_section(fetch_sitemaps(session, token, site)),
         'row_count': len(current_queries) + len(current_pages),
     }
@@ -459,6 +568,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description='Rapport SEO hebdomadaire Search Console.')
     parser.add_argument('--dry-run', action='store_true',
                         help='construit le rapport à partir de données factices, sans réseau')
+    parser.add_argument('--delete-sitemap', metavar='URL', default=None,
+                        help='supprime ce sitemap de Search Console (action ponctuelle '
+                             'manuelle, jamais dans le run planifié) puis termine')
     args = parser.parse_args(argv)
 
     if args.dry_run:
@@ -470,9 +582,11 @@ def main(argv=None):
     if token is None:
         return 1
 
+    session = requests.Session()
     try:
-        session = requests.Session()
         site = detect_property(session, token)
+        if args.delete_sitemap:
+            return run_delete_sitemap(session, token, site, args.delete_sitemap)
         data = collect_data(token, site)
     except GscError as error:
         print(f'::error::{error}')
@@ -484,7 +598,8 @@ def main(argv=None):
         empty = build_report({**data,
                               'overview': '_Aucune donnée sur la période._',
                               'queries': '', 'pages': '', 'dropped': '',
-                              'wins': '', 'sitemaps': ''})
+                              'wins': '', 'zero_clicks': '', 'opportunities': '',
+                              'sitemaps': ''})
         write_step_summary(empty)
         return 0
 
@@ -512,6 +627,18 @@ def fake_data():
     ]
     current_queries.append({'keys': ['montessori|guide'], 'clicks': 18,
                             'impressions': 420, 'ctr': 0.043, 'position': 7.8})
+    # Signaux type « site neuf » (issus du premier vrai rapport) : sans clic,
+    # positions 11-30, faible volume — chacun atterrit dans la bonne section.
+    current_queries.append({'keys': ['amenagement creche montessori'],
+                            'clicks': 0, 'impressions': 21, 'position': 14.5})
+    current_queries.append({'keys': ['age lit cabane'],
+                            'clicks': 0, 'impressions': 11, 'position': 22.0})
+    current_queries.append({'keys': ['activite montessori 2 ans'],
+                            'clicks': 2, 'impressions': 45, 'position': 18.3})
+    current_queries.append({'keys': ['bloc de base archet montessori'],
+                            'clicks': 1, 'impressions': 12, 'position': 31.0})
+    current_queries.append({'keys': ['tapis de travail montessori'],
+                            'clicks': 0, 'impressions': 9, 'position': 13.0})
     previous_queries = [
         {'keys': [f'requête exemple {i}'], 'clicks': 100 - i * 6, 'impressions': 1800 - i * 80,
          'ctr': 0.055, 'position': 4.0 + i * 0.5}
@@ -532,7 +659,13 @@ def fake_data():
     sitemaps = [
         {'path': 'https://www.guidemontessori.fr/sitemap-index.xml',
          'lastDownloaded': '2026-12-07T05:12:00Z', 'errors': 0, 'warnings': 0},
+        # Sitemap hérité de l'ancien site Next.js : 404 réel, 1 erreur,
+        # supprimable ponctuellement via --delete-sitemap.
+        {'path': 'https://www.guidemontessori.fr/sitemap.xml',
+         'lastDownloaded': '2026-04-02T03:40:00Z', 'errors': 1, 'warnings': 0},
     ]
+    zero_click_rows = zero_click_queries(current_queries)
+    zero_click_names = {row['keys'][0] for row in zero_click_rows}
     return {
         'site_label': 'guidemontessori.fr',
         'current_range': '2026-11-09 → 2026-12-06',
@@ -542,6 +675,9 @@ def fake_data():
         'pages': pages_section(current_pages[:TOP_PAGES], with_ctr=True),
         'dropped': dropped_section(dropped_pages(current_pages, previous_pages)),
         'wins': queries_section(quick_wins(current_queries)),
+        'zero_clicks': queries_section(zero_click_rows),
+        'opportunities': queries_section(
+            opportunities(current_queries, excluded=zero_click_names)),
         'sitemaps': sitemaps_section(sitemaps),
         'row_count': 1,
     }

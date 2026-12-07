@@ -157,6 +157,7 @@ if (heroImage) {
             <p class="mx-auto mb-6 max-w-lg text-gray-600">Retrouvez notre sélection sur Amazon avec livraison rapide et retours gratuits.</p>
             <a
               href={affiliateUrl(amazonUrl)}
+              data-asin={entry.data.asin ?? ''}
               target="_blank"
               rel="nofollow sponsored noopener"
               class="inline-block rounded-full bg-terracotta-600 px-8 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-terracotta-700 hover:shadow-xl"

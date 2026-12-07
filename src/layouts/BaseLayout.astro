@@ -240,6 +240,21 @@ const legal = [
         });
       }
     });
+
+    // Mesure des clics affiliés (GA4). Rien n'est envoyé tant que le
+    // consentement n'est pas « granted » : même garde que ConsentBanner.
+    document.addEventListener('click', (e) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href*="amazon."]') : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      if (localStorage.getItem('gm-consent-v1') !== 'granted') return;
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag !== 'function') return;
+      gtag('event', 'affiliate_click', {
+        asin: link.dataset.asin ?? '',
+        link_url: link.href,
+        page_location: window.location.pathname,
+      });
+    });
   </script>
   </body>
 </html>

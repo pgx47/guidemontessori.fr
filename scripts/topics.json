@@ -248,8 +248,10 @@
       "keyword": "sélection jouets Montessori Noël 2026",
       "type": "news",
       "angle": "Sélection de Noël par âge (0-1, 2-3, 4-6 ans) avec prix relevés en novembre 2026, jouets en bois à privilégier et fausses étiquettes Montessori à éviter.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "selection-jouets-montessori-noel-2026",
+      "publishedAt": "2026-12-11"
     },
     {
       "keyword": "Black Friday 2026 matériel Montessori bonnes affaires",

@@ -257,13 +257,120 @@
       "keyword": "Black Friday 2026 matériel Montessori bonnes affaires",
       "type": "news",
       "angle": "Suivi des promotions sur le mobilier et les jouets Montessori : quelles marques bradent vraiment, prix de référence relevés, pièges des faux rabais, calendrier des ventes.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "black-friday-2026-materiel-montessori",
+      "publishedAt": "2026-12-15"
     },
     {
       "keyword": "nouvelle réglementation jouets en bois 2026 parents",
       "type": "news",
       "angle": "Ce qui change pour l'achat de jouets en bois et de matériel Montessori : marquage CE, normes sur les peintures et les petits aimants, ce qu'il faut vérifier avant d'acheter.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "meilleur porteur Montessori en bois 18 mois",
+      "type": "guide",
+      "angle": "Comparatif achat de 5 porteurs en bois pour 18 mois : stabilité, roues silencieuses/caoutchouc, hauteur de selle, poids et prix ; critères de sécurité à vérifier avant d'acheter (aucun doublon avec le lit cabane ou le triangle de Pikler).",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "chariot de marche Montessori en bois 10 mois",
+      "type": "guide",
+      "angle": "Guide d'achat pour le premier pas : freins réglables sur roues, charge maximale, poids du chariot, âge réel d'utilisation (9-12 mois) et alternatives au chariot classique ; tableau comparatif et budget.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "meilleure cuisine Montessori en bois pour enfant de 3 ans",
+      "type": "guide",
+      "angle": "Sélection achat de cuisinières/dînettes en bois adaptées à la taille d'un enfant de 3 ans : hauteur du plan de travail, nombre de pièces, qualité des peintures, rangement Montessori et prix.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "activités Montessori 2 ans",
+      "type": "guide",
+      "angle": "Recherche parentale : 15 activités autonomes à préparer à la maison avec peu de matériel, organisées par compétence (motricité fine, langage, vie pratique), avec durée d'attention et erreurs à éviter.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "activités Montessori 4 ans",
+      "type": "guide",
+      "angle": "Recherche parentale : activités 4 ans axées sur les lettres/chiffres, la vie pratique et la motricité fine, en lien avec l'entrée à l'école maternelle ; liste d'achats associés et progression sur 3 mois.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "meilleurs livres Montessori pour enfant de 2 ans",
+      "type": "guide",
+      "angle": "Achat de livres : sélection de 8 livres tout-carton et premiers imagiers à pédagogie Montessori, critères de choix (photos réelles, page résistante, nombre d'objets limité) et budget.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "cube d'activités Montessori en bois 1 an",
+      "type": "guide",
+      "angle": "Guide d'achat : cube d'activités premier âge, comparatif des matériaux et finitions, jouets inclus (bouliers, formes, miroir), vérifications de sécurité et intérêt réel à 12 mois.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "perles à enfiler Montessori 3 ans",
+      "type": "guide",
+      "angle": "Achat : perles à enfiler en bois (tailles, diamètre du cordon, nombre de pièces, boîte de rangement), bénéfices pour la coordination œil-main et variantes progressive de 2 à 5 ans.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "table et chaise enfant Montessori en bois 2 ans",
+      "type": "guide",
+      "angle": "Mobilier d'achat : ensemble table + chaise à hauteur d'enfant, comparatif de 5 références, critères (hauteur d'assise 26 cm, stabilité, évolutivité, encombrement) et intégration dans la cuisine ou la chambre.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "tapis d'éveil Montessori en coton bio",
+      "type": "guide",
+      "angle": "Guide d'achat : tapis d'éveil en coton bio et matières naturelles, dimensions, entretien, sécurité des éléments détachables, âge (0-6 mois) et budget par gamme.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "lit Montessori évolutif 90x190 pour enfant de 3 à 6 ans",
+      "type": "guide",
+      "angle": "Recherche parentale + achat : comment passer du lit de bébé au lit au sol 90x190, critères de choix (hauteur, barrière amovible, sommier), sélection de modèles et sécurité des chutes.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "puzzle carte du monde Montessori en bois 4 ans",
+      "type": "guide",
+      "angle": "Géographie Montessori : comparatif de puzzles cartes (continents, océans, pays), niveaux de difficulté de 3 à 6 ans, dimensions des pièces, et progression avec les globes.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "rentrée scolaire 2026 matériel Montessori école publique",
+      "type": "news",
+      "angle": "Actualité rentrée 2026 : ce que les familles peuvent acheter pour reproduire l'ambiance Montessori à la maison (organisation, plateaux, matériel), avec fourchettes de prix et calendrier d'achat avant le mois de septembre.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "nouveautés mobilier Montessori 2026 salon du jouet",
+      "type": "news",
+      "angle": "Veille tendances : nouveautés mobilier et jouets en bois repérées pour la saison 2026 (matériaux, formes, prix), ce qui arrive en France, et ce qui vaut vraiment l'achat.",
+      "status": "pending",
+      "products": []
+    },
+    {
+      "keyword": "écrans et jeune enfant 2026 alternatives Montessori",
+      "type": "news",
+      "angle": "Actualité santé/enfance 2026 : rappel des recommandations sur les écrans avant 3 ans et sélection d'activités et jeux Montessori sans écran à privilégier, avec budgets et âges précis.",
       "status": "pending",
       "products": []
     }

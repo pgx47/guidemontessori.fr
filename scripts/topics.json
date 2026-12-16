@@ -266,8 +266,10 @@
       "keyword": "nouvelle réglementation jouets en bois 2026 parents",
       "type": "news",
       "angle": "Ce qui change pour l'achat de jouets en bois et de matériel Montessori : marquage CE, normes sur les peintures et les petits aimants, ce qu'il faut vérifier avant d'acheter.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "reglementation-jouets-bois-2026",
+      "publishedAt": "2026-12-16"
     },
     {
       "keyword": "meilleur porteur Montessori en bois 18 mois",

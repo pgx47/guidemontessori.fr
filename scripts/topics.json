@@ -302,8 +302,10 @@
       "keyword": "activités Montessori 2 ans",
       "type": "guide",
       "angle": "Recherche parentale : 15 activités autonomes à préparer à la maison avec peu de matériel, organisées par compétence (motricité fine, langage, vie pratique), avec durée d'attention et erreurs à éviter.",
-      "status": "pending",
-      "products": []
+      "status": "published",
+      "products": [],
+      "slug": "activites-montessori-2-ans-maison",
+      "publishedAt": "2026-12-25"
     },
     {
       "keyword": "activités Montessori 4 ans",

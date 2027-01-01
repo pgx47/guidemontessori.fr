@@ -378,5 +378,101 @@
     "category": "Mathématiques",
     "targetAudience": "child",
     "asin": "B0D9YRJLP2"
+  },
+  {
+    "id": "b-2218997142",
+    "title": "Coffret bébé Balthazar - Pédagogie Montessori 0/3 ans",
+    "author": "",
+    "ageRange": "0-3 ans",
+    "description": "Un coffret pensé pour accompagner les tout-petits dans leurs premières découvertes sensorielles et affectives selon la pédagogie Montessori. Les parents y trouveront des supports simples pour favoriser l’autonomie, le langage et l’éveil au quotidien.",
+    "amazonUrl": "https://www.amazon.fr/dp/2218997142?tag=4751233-21",
+    "price": "EUR 24,73 €",
+    "category": "Éveil",
+    "targetAudience": "child",
+    "asin": "2218997142"
+  },
+  {
+    "id": "b-2218997045",
+    "title": "Bébé Balthazar - Bonjour, au revoir - Pédagogie Montessori 0/3 ans",
+    "author": "",
+    "ageRange": "0-3 ans",
+    "description": "Un livre tout-carton pour aider le tout-petit à comprendre les notions de « bonjour » et « au revoir » à travers une histoire douce et des situations familières. Il invite les parents à accompagner l’enfant dans ses routines et ses premières interactions sociales.",
+    "amazonUrl": "https://www.amazon.fr/dp/2218997045?tag=4751233-21",
+    "price": "EUR 10,72 €",
+    "category": "Éveil",
+    "targetAudience": "child",
+    "asin": "2218997045"
+  },
+  {
+    "id": "b-b07bhllzwd",
+    "title": "Mon premier livre de lecture Montessori - 3/6 ans (Mon coffret premières lectures Montessori) (French Edition)",
+    "author": "",
+    "ageRange": "3-6 ans",
+    "description": "Ce coffret propose une progression de première lecture inspirée de Montessori, avec des mots et des phrases accessibles aux jeunes lecteurs. Il aide les parents à accompagner l’enfant pas à pas dans la lecture autonome, à son rythme.",
+    "amazonUrl": "https://www.amazon.fr/dp/B07BHLLZWD?tag=4751233-21",
+    "price": "EUR 9,48 €",
+    "category": "Lecture",
+    "targetAudience": "child",
+    "asin": "B07BHLLZWD"
+  },
+  {
+    "id": "b-b0f62dg3fw",
+    "title": "livre labyrinthe enfant Montessori 3-6 ans: un super jeu labyrinthe Montessori pour enfant 3ans 4ans 5ans 6ans , Grand cahier activité et de jeux ... 3ans et 4ans , 5ans , 6ans (French Edition)",
+    "author": "",
+    "ageRange": "3-6 ans",
+    "description": "Un grand cahier d’activités de labyrinthes conçu pour exercer la concentration, la motricité fine et le repérage visuel des enfants. Les parents disposent d’un support ludique et progressif pour proposer des jeux calmes à la maison.",
+    "amazonUrl": "https://www.amazon.fr/dp/B0F62DG3FW?tag=4751233-21",
+    "price": "EUR 10,43 €",
+    "category": "Lecture",
+    "targetAudience": "child",
+    "asin": "B0F62DG3FW"
+  },
+  {
+    "id": "b-b089tztmp8",
+    "title": "Jeux de Maths: 100 pages d'exercices : Calcul mental - Additions et Soustractions - Cahier de jeux et d'exercices Mathématique niveau CP/CE1/CE2 pour enfants de 6 à 8 ans (French Edition)",
+    "author": "",
+    "ageRange": "6-8 ans",
+    "description": "Un cahier de jeux et d’exercices de calcul mental pour consolider additions et soustractions, avec une difficulté adaptée aux élèves de CP, CE1 et CE2. Les parents peuvent l’utiliser comme support d’entraînement court et régulier pour renforcer les acquis mathématiques.",
+    "amazonUrl": "https://www.amazon.fr/dp/B089TZTMP8?tag=4751233-21",
+    "price": "EUR 8,53 €",
+    "category": "Mathématiques",
+    "targetAudience": "child",
+    "asin": "B089TZTMP8"
+  },
+  {
+    "id": "b-b08bwfkwm1",
+    "title": "Soustraction mathématique facile pour les enfants Montessori Math Subtraction Flash Cards: Grand livre de classeur de mathématiques avec des images. ... la maternelle, 1re, 2e année (French Edition)",
+    "author": "",
+    "ageRange": "5-7 ans",
+    "description": "Des cartes visuelles et un grand classeur de mathématiques pour rendre la soustraction concrète et accessible aux jeunes enfants. Ce support Montessori aide les parents à accompagner la découverte du calcul avec des images et une manipulation simple.",
+    "amazonUrl": "https://www.amazon.fr/dp/B08BWFKWM1?tag=4751233-21",
+    "price": "EUR 9,48 €",
+    "category": "Mathématiques",
+    "targetAudience": "child",
+    "asin": "B08BWFKWM1"
+  },
+  {
+    "id": "b-2369402040",
+    "title": "Les grands récits Montessori – L’histoire des nombres",
+    "author": "",
+    "ageRange": "6-12 ans",
+    "description": "Un grand récit Montessori qui raconte l’histoire des nombres et donne du sens aux mathématiques en reliant leur invention aux besoins des humains. Les parents et éducateurs peuvent s’en servir pour nourrir la curiosité et ouvrir un large champ de réflexion aux enfants.",
+    "amazonUrl": "https://www.amazon.fr/dp/2369402040?tag=4751233-21",
+    "price": "Voir Amazon",
+    "category": "Grands Récits",
+    "targetAudience": "child",
+    "asin": "2369402040"
+  },
+  {
+    "id": "b-2366381220",
+    "title": "Les grands récits",
+    "author": "",
+    "ageRange": "6-12 ans",
+    "description": "Un ouvrage qui rassemble les grands récits utilisés en pédagogie Montessori pour offrir une vue d’ensemble de l’histoire de l’univers et des humains. Les parents y trouvent un support de transmission pour nourrir l’imaginaire et le questionnement des enfants.",
+    "amazonUrl": "https://www.amazon.fr/dp/2366381220?tag=4751233-21",
+    "price": "$37,03 €",
+    "category": "Grands Récits",
+    "targetAudience": "child",
+    "asin": "2366381220"
   }
 ]
